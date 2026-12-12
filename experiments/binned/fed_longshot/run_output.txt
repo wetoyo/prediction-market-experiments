@@ -1,0 +1,61 @@
+KXFED+KXFEDDECISION: 74 meetings, 590 settled markets, 123 tradable at h=7d
+in-sample meetings: 41  out-of-sample meetings: 32
+
+Calibration, all meetings, h=7 days (mid price vs YES rate):
+              n  mean_mid  yes_rate  events
+bucket                                     
+(0.0, 0.05]  36     0.024     0.000      34
+(0.05, 0.1]  10     0.069     0.100      10
+(0.1, 0.2]   14     0.136     0.000      14
+(0.2, 0.4]    1     0.295     1.000       1
+(0.4, 0.6]    3     0.515     0.667       2
+(0.6, 0.8]    3     0.768     0.333       3
+(0.8, 0.9]   11     0.868     1.000      11
+(0.9, 0.95]   5     0.928     1.000       5
+(0.95, 1.0]  40     0.976     1.000      37 
+
+In-sample grid (total $ P&L per 1 contract per signal):
+p_max             0.03  0.05  0.10  0.15  0.20  0.30
+rule          h                                     
+buy_longshot  1  -0.24 -0.56 -0.88 -1.26 -1.67 -1.67
+              3  -0.40 -0.59 -1.12 -1.28 -0.46 -0.90
+              7  -0.26 -0.59  0.10 -0.78 -1.31 -1.31
+              14 -0.62 -0.72 -0.45 -0.89 -1.07 -0.92
+              28 -0.36 -0.64 -0.28 -0.57 -0.52 -1.25
+fade_longshot 1   0.11  0.30  0.50  0.74  1.09  1.09
+              3   0.19  0.29  0.65  0.73 -0.14  0.24
+              7   0.11  0.30 -0.48  0.15  0.55  0.55
+              14  0.28  0.32 -0.16  0.07  0.20 -0.12
+              28  0.19  0.34 -0.25 -0.12 -0.40  0.09 
+
+{"label": "fade_longshot IS h=1 p_max=0.3", "trades": 26, "events": 24, "total_pnl": 1.09, "pnl_per_contract_c": 4.18, "roi_on_cost": 0.0436, "hit_rate": 1.0, "fees_paid": 0.07, "p_value_event_bootstrap": 0.0}
+{"label": "fade_longshot OOS h=1 p_max=0.3", "trades": 20, "events": 18, "total_pnl": 1.12, "pnl_per_contract_c": 5.6, "roi_on_cost": 0.0593, "hit_rate": 1.0, "fees_paid": 0.07, "p_value_event_bootstrap": 0.0}
+fair-odds check: {"in_sample": {"n": 26, "expected_yes_at_mid": 1.36, "observed_yes": 0, "p_at_most_observed_if_mid_fair": 0.2373, "mean_no_price": 0.955, "loss_per_upset_in_wins": 21.4}, "out_of_sample": {"n": 20, "expected_yes_at_mid": 1.29, "observed_yes": 0, "p_at_most_observed_if_mid_fair": 0.2417, "mean_no_price": 0.94, "loss_per_upset_in_wins": 15.8}}
+{"label": "buy_longshot IS h=7 p_max=0.1", "trades": 22, "events": 22, "total_pnl": 0.1, "pnl_per_contract_c": 0.47, "roi_on_cost": 0.1151, "hit_rate": 0.045, "fees_paid": 0.06, "p_value_event_bootstrap": 0.4246}
+{"label": "buy_longshot OOS h=7 p_max=0.1", "trades": 23, "events": 19, "total_pnl": -0.94, "pnl_per_contract_c": -4.08, "roi_on_cost": -1.0, "hit_rate": 0.0, "fees_paid": 0.06, "p_value_event_bootstrap": 1.0}
+fair-odds check: {"in_sample": {"n": 22, "expected_yes_at_mid": 0.7, "observed_yes": 1, "p_at_most_observed_if_mid_fair": 0.8468, "mean_no_price": 0.975, "loss_per_upset_in_wins": 38.3}, "out_of_sample": {"n": 23, "expected_yes_at_mid": 0.76, "observed_yes": 0, "p_at_most_observed_if_mid_fair": 0.4593, "mean_no_price": 0.972, "loss_per_upset_in_wins": 34.9}}
+/home/user/prediction-market-experiments/experiments/fed_longshot/backtest.py:166: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  print("\nOOS fade_longshot trades:\n" + oos_rows.round(4).to_string(index=False))
+
+OOS fade_longshot trades:
+              event                  ticker                     close    pnl   cost  fee_paid
+        KXFED-26DEC       KXFED-26DEC-T4.25 2026-12-09 18:55:00+00:00 0.0093 0.9907    0.0007
+        KXFED-26OCT       KXFED-26OCT-T4.00 2026-10-28 17:55:00+00:00 0.0654 0.9346    0.0046
+        KXFED-26JUL       KXFED-26JUL-T3.75 2026-07-29 17:55:00+00:00 0.2658 0.7342    0.0142
+          FED-25DEC         FED-25DEC-T3.75 2025-12-10 18:55:00+00:00 0.0560 0.9440    0.0040
+          FED-25OCT         FED-25OCT-T4.00 2025-10-29 17:55:00+00:00 0.0093 0.9907    0.0007
+          FED-25SEP         FED-25SEP-T4.25 2025-09-17 17:55:00+00:00 0.0186 0.9814    0.0014
+KXFEDDECISION-26DEC  KXFEDDECISION-26DEC-H0 2026-12-09 18:59:00+00:00 0.0186 0.9814    0.0014
+KXFEDDECISION-26OCT KXFEDDECISION-26OCT-H25 2026-10-28 17:59:00+00:00 0.0654 0.9346    0.0046
+KXFEDDECISION-26SEP  KXFEDDECISION-26SEP-H0 2026-09-16 17:59:00+00:00 0.1126 0.8874    0.0074
+KXFEDDECISION-26JUL KXFEDDECISION-26JUL-H25 2026-07-29 17:59:00+00:00 0.2658 0.7342    0.0142
+KXFEDDECISION-26JAN KXFEDDECISION-26JAN-C25 2026-01-28 18:59:00+00:00 0.0093 0.9907    0.0007
+KXFEDDECISION-25DEC  KXFEDDECISION-25DEC-H0 2025-12-10 18:59:00+00:00 0.0466 0.9534    0.0034
+KXFEDDECISION-25OCT  KXFEDDECISION-25OCT-H0 2025-10-29 17:59:00+00:00 0.0093 0.9907    0.0007
+KXFEDDECISION-25OCT KXFEDDECISION-25OCT-C26 2025-10-29 17:59:00+00:00 0.0093 0.9907    0.0007
+KXFEDDECISION-25SEP  KXFEDDECISION-25SEP-H0 2025-09-17 17:55:00+00:00 0.0186 0.9814    0.0014
+KXFEDDECISION-25SEP KXFEDDECISION-25SEP-C26 2025-09-17 17:55:00+00:00 0.0654 0.9346    0.0046
+KXFEDDECISION-25JUL KXFEDDECISION-25JUL-C25 2025-07-30 17:55:00+00:00 0.0279 0.9721    0.0021
+KXFEDDECISION-25JUN KXFEDDECISION-25JUN-C25 2025-06-18 17:55:00+00:00 0.0186 0.9814    0.0014
+KXFEDDECISION-25MAY KXFEDDECISION-25MAY-C25 2025-05-07 17:55:00+00:00 0.0186 0.9814    0.0014
+KXFEDDECISION-25JAN KXFEDDECISION-25JAN-C25 2025-01-29 18:55:00+00:00 0.0093 0.9907    0.0007

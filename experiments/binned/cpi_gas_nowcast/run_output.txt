@@ -1,0 +1,17 @@
+Nowcast fit on 352 months to 2019-12-01: beta=[0.096, 0.501, 0.042] sigma=0.135pp R2=0.72
+KXCPI: 48 releases, 197 markets with a two-sided quote 2h before release; IS releases 24, OOS releases 23
+nowcast vs first print: MAE 0.094pp over 47 releases
+
+Brier (lower is better): {"in_sample": {"n_markets": 105, "events": 24, "brier_model": 0.137, "brier_market_mid": 0.0947}, "out_of_sample": {"n_markets": 92, "events": 23, "brier_model": 0.134, "brier_market_mid": 0.0978}}
+
+In-sample theta grid:
+ theta  n   pnl
+  0.00 84 -1.56
+  0.02 66 -1.38
+  0.05 54 -0.53
+  0.08 51 -0.25
+  0.12 39 -0.69
+  0.16 35 -0.33
+
+{"label": "IS theta=0.08", "trades": 51, "events": 21, "total_pnl": -0.25, "pnl_per_contract_c": -0.49, "roi_on_cost": -0.0174, "hit_rate": 0.275, "fees_paid": 0.52, "p_value_event_bootstrap": 0.522}
+{"label": "OOS theta=0.08", "trades": 51, "events": 23, "total_pnl": 0.68, "pnl_per_contract_c": 1.33, "roi_on_cost": 0.0509, "hit_rate": 0.275, "fees_paid": 0.48, "p_value_event_bootstrap": 0.4018}
