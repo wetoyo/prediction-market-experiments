@@ -1,0 +1,587 @@
+{
+  "series": [
+    "KXFED",
+    "KXFEDDECISION"
+  ],
+  "min_trades_for_selection": 15,
+  "split": "2025-01-01",
+  "grid_in_sample": [
+    {
+      "rule": "fade_longshot",
+      "h": 1,
+      "p_max": 0.03,
+      "n": 10,
+      "pnl": 0.11
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 1,
+      "p_max": 0.05,
+      "n": 17,
+      "pnl": 0.3
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 1,
+      "p_max": 0.1,
+      "n": 21,
+      "pnl": 0.5
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 1,
+      "p_max": 0.15,
+      "n": 24,
+      "pnl": 0.74
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 1,
+      "p_max": 0.2,
+      "n": 26,
+      "pnl": 1.09
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 1,
+      "p_max": 0.3,
+      "n": 26,
+      "pnl": 1.09
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 3,
+      "p_max": 0.03,
+      "n": 14,
+      "pnl": 0.19
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 3,
+      "p_max": 0.05,
+      "n": 18,
+      "pnl": 0.29
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 3,
+      "p_max": 0.1,
+      "n": 24,
+      "pnl": 0.65
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 3,
+      "p_max": 0.15,
+      "n": 25,
+      "pnl": 0.73
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 3,
+      "p_max": 0.2,
+      "n": 26,
+      "pnl": -0.14
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 3,
+      "p_max": 0.3,
+      "n": 28,
+      "pnl": 0.24
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 7,
+      "p_max": 0.03,
+      "n": 11,
+      "pnl": 0.11
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 7,
+      "p_max": 0.05,
+      "n": 18,
+      "pnl": 0.3
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 7,
+      "p_max": 0.1,
+      "n": 22,
+      "pnl": -0.48
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 7,
+      "p_max": 0.15,
+      "n": 28,
+      "pnl": 0.15
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 7,
+      "p_max": 0.2,
+      "n": 31,
+      "pnl": 0.55
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 7,
+      "p_max": 0.3,
+      "n": 31,
+      "pnl": 0.55
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 14,
+      "p_max": 0.03,
+      "n": 23,
+      "pnl": 0.28
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 14,
+      "p_max": 0.05,
+      "n": 25,
+      "pnl": 0.32
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 14,
+      "p_max": 0.1,
+      "n": 34,
+      "pnl": -0.16
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 14,
+      "p_max": 0.15,
+      "n": 37,
+      "pnl": 0.07
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 14,
+      "p_max": 0.2,
+      "n": 38,
+      "pnl": 0.2
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 14,
+      "p_max": 0.3,
+      "n": 41,
+      "pnl": -0.12
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 28,
+      "p_max": 0.03,
+      "n": 14,
+      "pnl": 0.19
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 28,
+      "p_max": 0.05,
+      "n": 20,
+      "pnl": 0.34
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 28,
+      "p_max": 0.1,
+      "n": 28,
+      "pnl": -0.25
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 28,
+      "p_max": 0.15,
+      "n": 30,
+      "pnl": -0.12
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 28,
+      "p_max": 0.2,
+      "n": 35,
+      "pnl": -0.4
+    },
+    {
+      "rule": "fade_longshot",
+      "h": 28,
+      "p_max": 0.3,
+      "n": 38,
+      "pnl": 0.09
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 1,
+      "p_max": 0.03,
+      "n": 10,
+      "pnl": -0.24
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 1,
+      "p_max": 0.05,
+      "n": 17,
+      "pnl": -0.56
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 1,
+      "p_max": 0.1,
+      "n": 21,
+      "pnl": -0.88
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 1,
+      "p_max": 0.15,
+      "n": 24,
+      "pnl": -1.26
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 1,
+      "p_max": 0.2,
+      "n": 26,
+      "pnl": -1.67
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 1,
+      "p_max": 0.3,
+      "n": 26,
+      "pnl": -1.67
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 3,
+      "p_max": 0.03,
+      "n": 14,
+      "pnl": -0.4
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 3,
+      "p_max": 0.05,
+      "n": 18,
+      "pnl": -0.59
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 3,
+      "p_max": 0.1,
+      "n": 24,
+      "pnl": -1.12
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 3,
+      "p_max": 0.15,
+      "n": 25,
+      "pnl": -1.28
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 3,
+      "p_max": 0.2,
+      "n": 26,
+      "pnl": -0.46
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 3,
+      "p_max": 0.3,
+      "n": 28,
+      "pnl": -0.9
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 7,
+      "p_max": 0.03,
+      "n": 11,
+      "pnl": -0.26
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 7,
+      "p_max": 0.05,
+      "n": 18,
+      "pnl": -0.59
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 7,
+      "p_max": 0.1,
+      "n": 22,
+      "pnl": 0.1
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 7,
+      "p_max": 0.15,
+      "n": 28,
+      "pnl": -0.78
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 7,
+      "p_max": 0.2,
+      "n": 31,
+      "pnl": -1.31
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 7,
+      "p_max": 0.3,
+      "n": 31,
+      "pnl": -1.31
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 14,
+      "p_max": 0.03,
+      "n": 23,
+      "pnl": -0.62
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 14,
+      "p_max": 0.05,
+      "n": 25,
+      "pnl": -0.72
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 14,
+      "p_max": 0.1,
+      "n": 34,
+      "pnl": -0.45
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 14,
+      "p_max": 0.15,
+      "n": 37,
+      "pnl": -0.89
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 14,
+      "p_max": 0.2,
+      "n": 38,
+      "pnl": -1.07
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 14,
+      "p_max": 0.3,
+      "n": 41,
+      "pnl": -0.92
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 28,
+      "p_max": 0.03,
+      "n": 14,
+      "pnl": -0.36
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 28,
+      "p_max": 0.05,
+      "n": 20,
+      "pnl": -0.64
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 28,
+      "p_max": 0.1,
+      "n": 28,
+      "pnl": -0.28
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 28,
+      "p_max": 0.15,
+      "n": 30,
+      "pnl": -0.57
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 28,
+      "p_max": 0.2,
+      "n": 35,
+      "pnl": -0.52
+    },
+    {
+      "rule": "buy_longshot",
+      "h": 28,
+      "p_max": 0.3,
+      "n": 38,
+      "pnl": -1.25
+    }
+  ],
+  "chosen": {
+    "fade_longshot": {
+      "h": 1,
+      "p_max": 0.3,
+      "in_sample": {
+        "label": "fade_longshot IS h=1 p_max=0.3",
+        "trades": 26,
+        "events": 24,
+        "total_pnl": 1.09,
+        "pnl_per_contract_c": 4.18,
+        "roi_on_cost": 0.0436,
+        "hit_rate": 1.0,
+        "fees_paid": 0.07,
+        "p_value_event_bootstrap": 0.0
+      },
+      "out_of_sample": {
+        "label": "fade_longshot OOS h=1 p_max=0.3",
+        "trades": 20,
+        "events": 18,
+        "total_pnl": 1.12,
+        "pnl_per_contract_c": 5.6,
+        "roi_on_cost": 0.0593,
+        "hit_rate": 1.0,
+        "fees_paid": 0.07,
+        "p_value_event_bootstrap": 0.0
+      },
+      "fair_odds_check": {
+        "in_sample": {
+          "n": 26,
+          "expected_yes_at_mid": 1.36,
+          "observed_yes": 0,
+          "p_at_most_observed_if_mid_fair": 0.2373,
+          "mean_no_price": 0.955,
+          "loss_per_upset_in_wins": 21.4
+        },
+        "out_of_sample": {
+          "n": 20,
+          "expected_yes_at_mid": 1.29,
+          "observed_yes": 0,
+          "p_at_most_observed_if_mid_fair": 0.2417,
+          "mean_no_price": 0.94,
+          "loss_per_upset_in_wins": 15.8
+        }
+      },
+      "grid_size": 60
+    },
+    "buy_longshot": {
+      "h": 7,
+      "p_max": 0.1,
+      "in_sample": {
+        "label": "buy_longshot IS h=7 p_max=0.1",
+        "trades": 22,
+        "events": 22,
+        "total_pnl": 0.1,
+        "pnl_per_contract_c": 0.47,
+        "roi_on_cost": 0.1151,
+        "hit_rate": 0.045,
+        "fees_paid": 0.06,
+        "p_value_event_bootstrap": 0.4246
+      },
+      "out_of_sample": {
+        "label": "buy_longshot OOS h=7 p_max=0.1",
+        "trades": 23,
+        "events": 19,
+        "total_pnl": -0.94,
+        "pnl_per_contract_c": -4.08,
+        "roi_on_cost": -1.0,
+        "hit_rate": 0.0,
+        "fees_paid": 0.06,
+        "p_value_event_bootstrap": 1.0
+      },
+      "fair_odds_check": {
+        "in_sample": {
+          "n": 22,
+          "expected_yes_at_mid": 0.7,
+          "observed_yes": 1,
+          "p_at_most_observed_if_mid_fair": 0.8468,
+          "mean_no_price": 0.975,
+          "loss_per_upset_in_wins": 38.3
+        },
+        "out_of_sample": {
+          "n": 23,
+          "expected_yes_at_mid": 0.76,
+          "observed_yes": 0,
+          "p_at_most_observed_if_mid_fair": 0.4593,
+          "mean_no_price": 0.972,
+          "loss_per_upset_in_wins": 34.9
+        }
+      },
+      "grid_size": 60
+    }
+  },
+  "calibration_h7": [
+    {
+      "bucket": "(0.0, 0.05]",
+      "n": 36,
+      "mean_mid": 0.024027777777777776,
+      "yes_rate": 0.0,
+      "events": 34
+    },
+    {
+      "bucket": "(0.05, 0.1]",
+      "n": 10,
+      "mean_mid": 0.06949999999999999,
+      "yes_rate": 0.1,
+      "events": 10
+    },
+    {
+      "bucket": "(0.1, 0.2]",
+      "n": 14,
+      "mean_mid": 0.13607142857142857,
+      "yes_rate": 0.0,
+      "events": 14
+    },
+    {
+      "bucket": "(0.2, 0.4]",
+      "n": 1,
+      "mean_mid": 0.29500000000000004,
+      "yes_rate": 1.0,
+      "events": 1
+    },
+    {
+      "bucket": "(0.4, 0.6]",
+      "n": 3,
+      "mean_mid": 0.515,
+      "yes_rate": 0.6666666666666666,
+      "events": 2
+    },
+    {
+      "bucket": "(0.6, 0.8]",
+      "n": 3,
+      "mean_mid": 0.7683333333333334,
+      "yes_rate": 0.3333333333333333,
+      "events": 3
+    },
+    {
+      "bucket": "(0.8, 0.9]",
+      "n": 11,
+      "mean_mid": 0.8681818181818183,
+      "yes_rate": 1.0,
+      "events": 11
+    },
+    {
+      "bucket": "(0.9, 0.95]",
+      "n": 5,
+      "mean_mid": 0.9280000000000002,
+      "yes_rate": 1.0,
+      "events": 5
+    },
+    {
+      "bucket": "(0.95, 1.0]",
+      "n": 40,
+      "mean_mid": 0.97625,
+      "yes_rate": 1.0,
+      "events": 37
+    }
+  ]
+}
