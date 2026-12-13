@@ -22,6 +22,8 @@ balance (cash, positions, fills, settlements), tags its orders
 account-level reconciler checks the slices sum to the real balance.
 
 - `shared/sim_bankroll.py` -- the ledger itself (pure, no network), used by all three.
+- `shared/kalshi_settled.py` -- settled-market quote harness (no network writes, no key) for the
+  2026-12-12 calibration studies in `binned/`.
 - `shared/tagged_ledger.py` -- its wiring for runners whose GTC orders can
   rest and fill later (btc_implied_prob, golf_field_alpha). resolution_alpha
   (IOC only) books fills from the POST response in its own `order_manager.py`.
