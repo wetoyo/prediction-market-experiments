@@ -1,0 +1,151 @@
+{
+  "model": {
+    "beta": [
+      0.09649957463276478,
+      0.5007540124764089,
+      0.04234771062462227
+    ],
+    "sigma": 0.13450587919487159,
+    "n": 352,
+    "r2": 0.7174169717858769
+  },
+  "split": "2025-01-01",
+  "nowcast_mae_pp": 0.094,
+  "brier": {
+    "in_sample": {
+      "n_markets": 105,
+      "events": 24,
+      "brier_model": 0.137,
+      "brier_market_mid": 0.0947
+    },
+    "out_of_sample": {
+      "n_markets": 92,
+      "events": 23,
+      "brier_model": 0.134,
+      "brier_market_mid": 0.0978
+    }
+  },
+  "grid_in_sample": [
+    {
+      "theta": 0.0,
+      "n": 84,
+      "pnl": -1.56
+    },
+    {
+      "theta": 0.02,
+      "n": 66,
+      "pnl": -1.38
+    },
+    {
+      "theta": 0.05,
+      "n": 54,
+      "pnl": -0.53
+    },
+    {
+      "theta": 0.08,
+      "n": 51,
+      "pnl": -0.25
+    },
+    {
+      "theta": 0.12,
+      "n": 39,
+      "pnl": -0.69
+    },
+    {
+      "theta": 0.16,
+      "n": 35,
+      "pnl": -0.33
+    }
+  ],
+  "chosen_theta": 0.08,
+  "in_sample": {
+    "label": "IS theta=0.08",
+    "trades": 51,
+    "events": 21,
+    "total_pnl": -0.25,
+    "pnl_per_contract_c": -0.49,
+    "roi_on_cost": -0.0174,
+    "hit_rate": 0.275,
+    "fees_paid": 0.52,
+    "p_value_event_bootstrap": 0.522
+  },
+  "out_of_sample": {
+    "label": "OOS theta=0.08",
+    "trades": 51,
+    "events": 23,
+    "total_pnl": 0.68,
+    "pnl_per_contract_c": 1.33,
+    "roi_on_cost": 0.0509,
+    "hit_rate": 0.275,
+    "fees_paid": 0.48,
+    "p_value_event_bootstrap": 0.4018
+  },
+  "out_of_sample_all_thetas": [
+    {
+      "label": "OOS theta=0.0",
+      "trades": 81,
+      "events": 23,
+      "total_pnl": 1.71,
+      "pnl_per_contract_c": 2.11,
+      "roi_on_cost": 0.0625,
+      "hit_rate": 0.358,
+      "fees_paid": 0.66,
+      "p_value_event_bootstrap": 0.2862
+    },
+    {
+      "label": "OOS theta=0.02",
+      "trades": 68,
+      "events": 23,
+      "total_pnl": 1.52,
+      "pnl_per_contract_c": 2.23,
+      "roi_on_cost": 0.0778,
+      "hit_rate": 0.309,
+      "fees_paid": 0.59,
+      "p_value_event_bootstrap": 0.2954
+    },
+    {
+      "label": "OOS theta=0.05",
+      "trades": 58,
+      "events": 23,
+      "total_pnl": 0.61,
+      "pnl_per_contract_c": 1.05,
+      "roi_on_cost": 0.0397,
+      "hit_rate": 0.276,
+      "fees_paid": 0.53,
+      "p_value_event_bootstrap": 0.4094
+    },
+    {
+      "label": "OOS theta=0.08",
+      "trades": 51,
+      "events": 23,
+      "total_pnl": 0.68,
+      "pnl_per_contract_c": 1.33,
+      "roi_on_cost": 0.0509,
+      "hit_rate": 0.275,
+      "fees_paid": 0.48,
+      "p_value_event_bootstrap": 0.4018
+    },
+    {
+      "label": "OOS theta=0.12",
+      "trades": 39,
+      "events": 20,
+      "total_pnl": 1.08,
+      "pnl_per_contract_c": 2.77,
+      "roi_on_cost": 0.1209,
+      "hit_rate": 0.256,
+      "fees_paid": 0.38,
+      "p_value_event_bootstrap": 0.3388
+    },
+    {
+      "label": "OOS theta=0.16",
+      "trades": 34,
+      "events": 19,
+      "total_pnl": 1.55,
+      "pnl_per_contract_c": 4.57,
+      "roi_on_cost": 0.1841,
+      "hit_rate": 0.294,
+      "fees_paid": 0.36,
+      "p_value_event_bootstrap": 0.2672
+    }
+  ]
+}

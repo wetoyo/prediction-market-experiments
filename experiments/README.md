@@ -11,6 +11,11 @@ experiment (own `config.py`, `strategy.py`/`runner.py`, `README.md`):
 Shelved trades (backtested, not worth running) live in `binned/`, each with
 its findings. See `binned/README.md`.
 
+`shared/kalshi_history.py` holds pure helpers for backtesting settled Kalshi
+markets (taker fee, crossing-the-spread P&L, no-look-ahead quote snapshot,
+event-clustered bootstrap, a cached candle fetch through the `kalshi` vendor
+in wetoyo/vendors). The economics backtests in `binned/` use it.
+
 The folder was called `expirments/` until 2026-10-23. To move a Pi checkout
 across, see `resolution_alpha/live/systemd/README.md`.
 
