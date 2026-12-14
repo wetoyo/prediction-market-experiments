@@ -14,6 +14,7 @@ if something changes (a new signal, cheaper fees, more history).
 | `weather_longshot/` | Taker trade by price band on Kalshi daily-high temperature brackets (NYC, CHI, MIA, AUS) at 10am local on the day. | Cheap brackets are slightly overpriced (about 1c), but buying NO after spread and fee makes +0.2-0.4c and the in-sample pick lost 0.3c out of sample (p = 0.60). | 2026-12-12 |
 | `sports_favorite/` | Favourite-longshot bias in Kalshi NBA/NHL/NFL/MLB game markets, quote about 4h before close. | Pre-game prices are calibrated; no band clears the fee (favourites −3.1c, underdogs −1.3c); in-sample pick +1.0c OOS on 33 games, p = 0.43. | 2026-12-12 |
 | `politics_longshot/` | Buy NO on cheap contracts in Kalshi's top-60 politics series, a day after listing. | +1.4c in sample (no longshot won), −1.7c out of sample on 200 markets (p = 0.91). | 2026-12-12 |
+| `dutch_book/` | Buy every YES (or every NO) in a complete Kalshi bracket set when the set costs less than it pays after fees (NYC high temperature, 10-year yield, Fed decision). | Locks exist in 0.9% of NYC-temperature hours, median 0.6c per set, 91% gone within the hour; 2 in 180 yield days, none in 17 Fed meetings. Size behind the quotes unknown. | 2026-12-14 |
 
 `weather_longshot`, `sports_favorite` and `politics_longshot` share `../shared/kalshi_settled.py` and need the
 `kalshi_history` vendor from wetoyo/vendors (`pip install -e <vendors>` or `VENDORS_PATH=<vendors>`).
