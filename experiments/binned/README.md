@@ -14,9 +14,15 @@ if something changes (a new signal, cheaper fees, more history).
 | `weather_longshot/` | Taker trade by price band on Kalshi daily-high temperature brackets (NYC, CHI, MIA, AUS) at 10am local on the day. | Cheap brackets are slightly overpriced (about 1c), but buying NO after spread and fee makes +0.2-0.4c and the in-sample pick lost 0.3c out of sample (p = 0.60). | 2026-12-12 |
 | `sports_favorite/` | Favourite-longshot bias in Kalshi NBA/NHL/NFL/MLB game markets, quote about 4h before close. | Pre-game prices are calibrated; no band clears the fee (favourites −3.1c, underdogs −1.3c); in-sample pick +1.0c OOS on 33 games, p = 0.43. | 2026-12-12 |
 | `politics_longshot/` | Buy NO on cheap contracts in Kalshi's top-60 politics series, a day after listing. | +1.4c in sample (no longshot won), −1.7c out of sample on 200 markets (p = 0.91). | 2026-12-12 |
+| `inxu_stale_quote/` | Price Kalshi's hourly S&P 500 above/below strikes (KXINXU) off the index 1-6 minutes earlier and trade the disagreements. | The Kalshi mid beats the model on Brier at every offset; the in-sample pick made +0.6c out of sample with 5-minute bars (p 0.45) and −6.7c with 1-minute bars (p 0.97). | 2026-12-15 |
+| `tenyear_hourly/` | Retest of tnote_stale_quote on the hourly 10-year yield markets (KX10YRRATEH, Pyth-settled), priced off 10-year note futures. | Median event trades zero contracts and spreads are 14c; the futures model lost in every cell (−4.2c OOS pick, opening-value placebo −12.2c). | 2026-12-15 |
+| `inx15m_carryover/` | The previous 15 minutes of the S&P 500 predict Kalshi's next 15-minute up/down window (KXINX15M) beyond the opening price. | No carryover in sample (45.3% up after up and after down); out of sample −0.5c/contract, p 0.61. | 2026-12-15 |
 
 `weather_longshot`, `sports_favorite` and `politics_longshot` share `../shared/kalshi_settled.py` and need the
 `kalshi_history` vendor from wetoyo/vendors (`pip install -e <vendors>` or `VENDORS_PATH=<vendors>`).
+
+`inxu_stale_quote`, `tenyear_hourly` and `inx15m_carryover` share `../shared/kalshi_minute.py` (one-minute
+quotes through the `kalshi_history` vendor's `batch_candlesticks` dataset).
 
 Run a binned trade's backtest from its own folder, as before, e.g.
 `cd fed_longshot && python backtest.py` or
