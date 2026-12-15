@@ -1,0 +1,19 @@
+KX10YRRATEH: 545 events with a known opening value, 11120 markets, 44 days 2026-10-09..2026-12-14; split 2026-11-25
+volume: total 230245 contracts across all events; median per event 0; events with any trade 49%; markets with any trade 9.7%
+in-sample hourly yield change on ZN change: b -0.1324 %/point, R^2 0.76, hourly sd 1.60 bp
+
+== main ==
+sigma by offset (bp): 5m 0.87, 15m 1.04, 30m 1.47, 45m 1.60
+two-sided books (bid>=1c, ask<=99c): 9403 of 44480 market-offsets; median spread 14c
+pick {'offset': 45.0, 'min_edge': 0.1} from 16 cells
+   IS: n=172 mean -13.29c/contract CI [-19.58, -6.50] p=1.000 hit 0.29 days=27
+  OOS: n=92 mean -4.18c/contract CI [-17.19, +8.58] p=0.711 hit 0.28 days=13
+  OOS grid: 5m/0c n=332 -6.4c; 5m/2c n=128 -15.4c; 5m/5c n=111 -15.3c; 5m/10c n=83 -13.3c; 15m/0c n=396 -5.7c; 15m/2c n=200 -9.7c; 15m/5c n=156 -10.4c; 15m/10c n=106 -10.5c; 30m/0c n=438 -5.8c; 30m/2c n=266 -8.1c; 30m/5c n=198 -7.0c; 30m/10c n=106 -4.5c; 45m/0c n=490 -6.5c; 45m/2c n=281 -9.6c; 45m/5c n=196 -9.9c; 45m/10c n=92 -4.2c
+
+== placebo (opening value only) ==
+sigma by offset (bp): 5m 1.60, 15m 1.60, 30m 1.60, 45m 1.60
+two-sided books (bid>=1c, ask<=99c): 9403 of 44480 market-offsets; median spread 14c
+pick {'offset': 45.0, 'min_edge': 0.1} from 16 cells
+   IS: n=226 mean -13.22c/contract CI [-20.52, -5.34] p=1.000 hit 0.27 days=27
+  OOS: n=119 mean -12.20c/contract CI [-21.37, -4.01] p=0.996 hit 0.22 days=13
+  OOS grid: 5m/0c n=351 -9.7c; 5m/2c n=223 -14.0c; 5m/5c n=195 -14.6c; 5m/10c n=155 -13.6c; 15m/0c n=466 -9.9c; 15m/2c n=327 -13.3c; 15m/5c n=275 -14.4c; 15m/10c n=217 -15.2c; 30m/0c n=485 -7.5c; 30m/2c n=326 -10.9c; 30m/5c n=270 -10.7c; 30m/10c n=179 -11.1c; 45m/0c n=515 -7.8c; 45m/2c n=292 -10.0c; 45m/5c n=218 -9.4c; 45m/10c n=119 -12.2c

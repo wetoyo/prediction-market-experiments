@@ -1,0 +1,10 @@
+KXINX15M 622 windows with a previous window on 27 days (IS 298 / OOS 324); split 2026-11-24 ET; median volume 27846 contracts per window
+IS: corr(prev 15m return, next) -0.042; up-rate after up 0.453 (n 137), after down 0.453 (n 161), overall 0.453
+OOS: corr(prev 15m return, next) +0.000; up-rate after up 0.404 (n 151), after down 0.520 (n 173), overall 0.466
+model (IS, shrunk 50%): base 0.453, after_up 0.453, after_down 0.453, raw_after_up 0.453, raw_after_down 0.453
+IS quote 1 min in: spread median 1.0c; mid after up 0.474 vs outcome 0.453; mid after down 0.465 vs outcome 0.453; Brier mid 0.2313 vs model 0.2478
+OOS quote 1 min in: spread median 1.0c; mid after up 0.501 vs outcome 0.404; mid after down 0.533 vs outcome 0.520; Brier mid 0.2276 vs model 0.2490
+pick {'offset': 1.0, 'min_edge': 0.01} from 12 cells
+   IS: n=219 mean +1.08c/contract CI [-4.88, +7.35] p=0.351 hit 0.42 days=13
+  OOS: n=267 mean -0.49c/contract CI [-5.61, +4.05] p=0.606 hit 0.40 days=14
+  permutation (shuffled previous sign, 200 runs): OOS mean -1.32c, p 0.270
