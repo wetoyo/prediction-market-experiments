@@ -64,7 +64,8 @@ def settled_markets(series: list[str], cache: Path) -> pd.DataFrame:
             df = v.fetch("series_markets", series_ticker=s)
             keep = [c for c in ["ticker", "event_ticker", "result", "close_time", "open_time",
                                 "occurrence_datetime", "expected_expiration_time", "volume_fp",
-                                "floor_strike", "cap_strike", "strike_type", "yes_sub_title", "title", "tier"]
+                                "floor_strike", "cap_strike", "strike_type", "yes_sub_title", "title", "tier",
+                                "expiration_value"]
                     if c in df.columns]
             df = df[keep] if not df.empty else pd.DataFrame(columns=["ticker"])
             df["series"] = s

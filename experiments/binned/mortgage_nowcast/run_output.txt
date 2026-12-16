@@ -1,0 +1,16 @@
+model fit 2000-01-01..2020-12-31: dPMMS = -0.0013 + 0.662 dX + 0.065 dX(-1), sigma 0.0553, R2 0.612, n 1050
+point forecast vs actual print over 140 events: MAE 0.0603, bias -0.0182, sd 0.0828
+== model vs book
+  is : 60 events, 119 markets, Brier model 0.1779 vs mid 0.1277
+  oos: 34 events, 139 markets, Brier model 0.1910 vs mid 0.0648
+  theta grid (n / mean P&L per contract):
+    theta 0.00: IS  104 +0.0513 | OOS  133 -0.0399
+    theta 0.02: IS   86 +0.0764 | OOS  118 -0.0450
+    theta 0.05: IS   76 +0.0775 | OOS  110 -0.0484
+    theta 0.08: IS   61 +0.0746 | OOS   98 -0.0544
+    theta 0.12: IS   48 +0.1183 | OOS   85 -0.0504
+    theta 0.16: IS   43 +0.1179 | OOS   75 -0.0455
+  pick theta 0.12:
+    is : n 48, mean +0.1183 (95% CI -0.0216..+0.2758), p 0.065, events 30, hit 0.46
+    oos: n 85, mean -0.0504 (95% CI -0.1016..+0.0051), p 0.973, events 26, hit 0.14
+placebo (shuffled yield changes, OOS, theta 0.12): mean -0.0348, share >= observed 0.740

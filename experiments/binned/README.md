@@ -14,8 +14,12 @@ if something changes (a new signal, cheaper fees, more history).
 | `weather_longshot/` | Taker trade by price band on Kalshi daily-high temperature brackets (NYC, CHI, MIA, AUS) at 10am local on the day. | Cheap brackets are slightly overpriced (about 1c), but buying NO after spread and fee makes +0.2-0.4c and the in-sample pick lost 0.3c out of sample (p = 0.60). | 2026-12-12 |
 | `sports_favorite/` | Favourite-longshot bias in Kalshi NBA/NHL/NFL/MLB game markets, quote about 4h before close. | Pre-game prices are calibrated; no band clears the fee (favourites −3.1c, underdogs −1.3c); in-sample pick +1.0c OOS on 33 games, p = 0.43. | 2026-12-12 |
 | `politics_longshot/` | Buy NO on cheap contracts in Kalshi's top-60 politics series, a day after listing. | +1.4c in sample (no longshot won), −1.7c out of sample on 200 markets (p = 0.91). | 2026-12-12 |
+| `mortgage_nowcast/` | Price Kalshi weekly 30-year mortgage rate markets (KXFRM, KX30YMORTW) with a 10-year Treasury nowcast fitted on 2000-2020 FRED data; trade Thursday morning. | The book beats the nowcast by far (Brier 0.065 vs 0.191 out of sample); the in-sample pick lost 5.0c/contract out of sample (p = 0.97). | 2026-12-16 |
+| `pce_from_cpi/` | Price Kalshi core PCE markets (KXPCECORE) with a core-CPI bridge, entering the day after CPI or 2 hours before release. | Bridge Brier 0.25 vs market 0.08 out of sample; +2.2c/contract on 23 releases, p = 0.32, no better than placebo. | 2026-12-16 |
+| `claims_naive/` | Price Kalshi weekly initial claims brackets (KXJOBLESS, KXJOBLESSCLAIMS) with a persistence forecast from the last four first prints. | Market Brier 0.096 vs 0.114 out of sample; in-sample pick -1.5c/contract out of sample (p = 0.67). | 2026-12-16 |
 
-`weather_longshot`, `sports_favorite` and `politics_longshot` share `../shared/kalshi_settled.py` and need the
+`weather_longshot`, `sports_favorite`, `politics_longshot`, `mortgage_nowcast`, `pce_from_cpi` and `claims_naive`
+share `../shared/kalshi_settled.py` (the last three also `../shared/nowcast.py`) and need the
 `kalshi_history` vendor from wetoyo/vendors (`pip install -e <vendors>` or `VENDORS_PATH=<vendors>`).
 
 Run a binned trade's backtest from its own folder, as before, e.g.

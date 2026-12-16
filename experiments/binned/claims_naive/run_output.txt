@@ -1,0 +1,17 @@
+model fit 1995-01-01..2019-12-31: w = 0.6 (lag-1 weight vs 4-week mean), residual sd 0.0393 log, n 1304, empirical residual distribution
+  KXJOBLESS: 46 events with 4 prior prints; log error mean -0.0018, sd 0.0740
+  KXJOBLESSCLAIMS: 43 events with 4 prior prints; log error mean -0.0045, sd 0.0458
+== naive model vs book
+  is : 40 events, 42 markets, Brier model 0.3117 vs mid 0.1812
+  oos: 42 events, 324 markets, Brier model 0.1141 vs mid 0.0964
+  theta grid (n / mean P&L per contract):
+    theta 0.00: IS   37 -0.1075 | OOS  253 -0.0153
+    theta 0.02: IS   37 -0.1075 | OOS  193 -0.0179
+    theta 0.05: IS   34 -0.1335 | OOS  124 -0.0138
+    theta 0.08: IS   33 -0.1204 | OOS   86 -0.0316
+    theta 0.12: IS   29 -0.1470 | OOS   64 -0.0481
+    theta 0.16: IS   25 -0.1881 | OOS   37 -0.0614
+  pick theta 0.00:
+    is : n 37, mean -0.1075 (95% CI -0.2352..+0.0236), p 0.950, events 35, hit 0.38
+    oos: n 253, mean -0.0153 (95% CI -0.0795..+0.0463), p 0.672, events 42, hit 0.65
+placebo (inputs from a random other OOS week): mean -0.0060, share >= observed 0.670
