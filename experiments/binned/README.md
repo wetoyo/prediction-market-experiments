@@ -14,8 +14,11 @@ if something changes (a new signal, cheaper fees, more history).
 | `weather_longshot/` | Taker trade by price band on Kalshi daily-high temperature brackets (NYC, CHI, MIA, AUS) at 10am local on the day. | Cheap brackets are slightly overpriced (about 1c), but buying NO after spread and fee makes +0.2-0.4c and the in-sample pick lost 0.3c out of sample (p = 0.60). | 2026-12-12 |
 | `sports_favorite/` | Favourite-longshot bias in Kalshi NBA/NHL/NFL/MLB game markets, quote about 4h before close. | Pre-game prices are calibrated; no band clears the fee (favourites −3.1c, underdogs −1.3c); in-sample pick +1.0c OOS on 33 games, p = 0.43. | 2026-12-12 |
 | `politics_longshot/` | Buy NO on cheap contracts in Kalshi's top-60 politics series, a day after listing. | +1.4c in sample (no longshot won), −1.7c out of sample on 200 markets (p = 0.91). | 2026-12-12 |
+| `gdpnow_kalshi/` | Price Kalshi GDP advance-estimate strikes (GDP, KXGDP) with a normal around the Atlanta Fed's final GDPNow nowcast; trade an hour before the release. | The book beats GDPNow on Brier out of sample (0.076 vs 0.111); the in-sample pick lost 4.3c/contract over 10 releases (p 0.71), no better than shuffled nowcasts. | 2026-12-17 |
+| `mention_longshot/` | Buy NO on overpriced YES in Kalshi "what will X say?" mention markets (ex earnings), the day before or an hour after listing. | Buying YES loses 1-14c in every band, but NO after spread and fee nets ~0: in-sample pick +0.7c out of sample (p 0.41), NO under 20c +0.2c. Lead: Trump speeches +4c on 104 trades. | 2026-12-17 |
+| `mention_persistence/` | Earnings-call mention markets: last quarter's result for the same company and word predicts this call beyond the price. | Already priced: residual difference +0.8c (CI −2.4 to +3.9) out of sample; in-sample pick +1.1c (p 0.33), below a random-word placebo. | 2026-12-17 |
 
-`weather_longshot`, `sports_favorite` and `politics_longshot` share `../shared/kalshi_settled.py` and need the
+`weather_longshot`, `sports_favorite`, `politics_longshot`, `gdpnow_kalshi` and the two `mention_*` studies share `../shared/kalshi_settled.py` and need the
 `kalshi_history` vendor from wetoyo/vendors (`pip install -e <vendors>` or `VENDORS_PATH=<vendors>`).
 
 Run a binned trade's backtest from its own folder, as before, e.g.

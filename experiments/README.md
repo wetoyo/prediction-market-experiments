@@ -29,6 +29,8 @@ account-level reconciler checks the slices sum to the real balance.
 - `shared/sim_bankroll.py` -- the ledger itself (pure, no network), used by all three.
 - `shared/kalshi_settled.py` -- settled-market quote harness (no network writes, no key) for the
   2026-12-12 calibration studies in `binned/`.
+- `shared/mention_markets.py` -- outcome-safe entry times and word matching for Kalshi
+  mention markets ("what will X say?"), used by `binned/mention_longshot` and `binned/mention_persistence`.
 - `shared/tagged_ledger.py` -- its wiring for runners whose GTC orders can
   rest and fill later (btc_implied_prob, golf_field_alpha). resolution_alpha
   (IOC only) books fills from the POST response in its own `order_manager.py`.
