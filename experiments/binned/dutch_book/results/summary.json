@@ -1,0 +1,59 @@
+{
+  "KXHIGHNY": {
+    "event_hours": 23004,
+    "events": 849,
+    "median_sum_ask": 1.09,
+    "median_sum_bid": 0.98,
+    "hours_with_arb": 205,
+    "share_hours": 0.0089,
+    "events_with_arb": 141,
+    "by_side": {
+      "all_no": 198,
+      "all_yes": 7
+    },
+    "median_lock_c": 0.58,
+    "p90_lock_c": 2.44,
+    "share_lasting_next_hour": 0.088,
+    "first_per_event_total_c": 133.8,
+    "per_year": {
+      "2024": 4,
+      "2025": 108,
+      "2026": 93
+    }
+  },
+  "KXTNOTED": {
+    "event_hours": 1306,
+    "events": 180,
+    "median_sum_ask": 1.58,
+    "median_sum_bid": 0.71,
+    "hours_with_arb": 2,
+    "share_hours": 0.0015,
+    "events_with_arb": 2,
+    "by_side": {
+      "all_no": 2
+    },
+    "median_lock_c": 0.8,
+    "p90_lock_c": 1.42,
+    "share_lasting_next_hour": 0.0,
+    "first_per_event_total_c": 1.6,
+    "per_year": {
+      "2025": 1,
+      "2026": 1
+    }
+  },
+  "FED": {
+    "event_hours": 6713,
+    "events": 17,
+    "median_sum_ask": 1.04,
+    "median_sum_bid": 0.99,
+    "hours_with_arb": 0,
+    "share_hours": 0.0,
+    "events_with_arb": 0,
+    "by_side": {},
+    "median_lock_c": null,
+    "p90_lock_c": null,
+    "share_lasting_next_hour": null,
+    "first_per_event_total_c": 0.0,
+    "per_year": {}
+  }
+}

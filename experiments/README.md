@@ -11,6 +11,15 @@ experiment (own `config.py`, `strategy.py`/`runner.py`, `README.md`):
 Shelved trades (backtested, not worth running) live in `binned/`, each with
 its findings. See `binned/README.md`.
 
+Research results that aren't live and aren't binned either (each README says what would
+make it tradeable):
+
+- `fed_cross_venue/` -- Kalshi vs Polymarket Fed-decision odds: Polymarket leads; paper-watch candidate.
+- `tnote_stale_quote/` -- Kalshi 10-year yield brackets lagged the live yield; the series was delisted
+  in July 2026, retest on its hourly successor.
+
+`shared/kalshi_lifetime.py` fetches every hourly candle of settled markets for these.
+
 `shared/kalshi_history.py` holds pure helpers for backtesting settled Kalshi
 markets (taker fee, crossing-the-spread P&L, no-look-ahead quote snapshot,
 event-clustered bootstrap, a cached candle fetch through the `kalshi` vendor
