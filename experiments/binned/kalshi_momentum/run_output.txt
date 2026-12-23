@@ -1,0 +1,22 @@
+markets with quotes at open+24h and open+72h: 1116 (IS 361, OOS 755), events 143, series 59
+category
+Companies                  24
+Economics                 248
+Entertainment             219
+Financials                103
+Mentions                    3
+Politics                  172
+Science and Technology    324
+World                      23
+
+residual ~ move (slope > 0 = momentum, < 0 = reversal):
+{"is": {"slope": 0.482, "ci": [-0.049, 1.097], "n": 361, "moved_5c_share": 0.252}, "oos": {"slope": 0.104, "ci": [-0.21, 0.387], "n": 755, "moved_5c_share": 0.366}}
+IS  thr 0.05 momentum  {'n': 91, 'events': 26, 'mean_c': 6.28, 'ci_c': [-6.24, 17.81], 'p': 0.137}
+IS  thr 0.05 reversal  {'n': 91, 'events': 26, 'mean_c': -12.4, 'ci_c': [-23.98, -0.15], 'p': 0.981}
+IS  thr 0.10 momentum  {'n': 42, 'events': 16, 'mean_c': 5.27, 'ci_c': [-10.44, 19.43], 'p': 0.233}
+IS  thr 0.10 reversal  {'n': 42, 'events': 16, 'mean_c': -11.76, 'ci_c': [-25.65, 3.91], 'p': 0.95}
+
+note: no candidate reached 100 in-sample trades; best in-sample mean of all four (small sample)
+
+IS pick: thr 0.05 momentum -> OOS {'n': 276, 'events': 53, 'mean_c': -2.65, 'ci_c': [-9.9, 4.78], 'p': 0.757}
+OOS by category: {'Economics': {'count': 74, 'mean': 0.1527}, 'Entertainment': {'count': 36, 'mean': -0.1809}, 'Financials': {'count': 28, 'mean': -0.1097}, 'Politics': {'count': 30, 'mean': -0.1319}, 'Science and Technology': {'count': 108, 'mean': -0.0471}}
