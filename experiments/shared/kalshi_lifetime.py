@@ -31,6 +31,7 @@ def lifetime_candles(markets: pd.DataFrame, cache: Path, series: str, period_int
     Markets that lived longer than ``max_days`` are cut to their last ``max_days``
     (Kalshi caps candles per request). Resumable: tickers already in the cache are skipped,
     and tickers that returned nothing are recorded with an empty row so they aren't re-asked.
+    A failed request is not recorded, so the next run retries it.
     """
     cache.mkdir(parents=True, exist_ok=True)
     f = cache / f"candles_{series}.csv"
@@ -52,16 +53,19 @@ def lifetime_candles(markets: pd.DataFrame, cache: Path, series: str, period_int
                 hist = True if row.get("tier") == "historical" else None
                 c = v.fetch("candlesticks", ticker=row["ticker"], start=open_, end=close,
                             period_interval=period_interval, series_ticker=series, historical=hist)
-            except Exception:  # noqa: BLE001 - one bad market shouldn't sink the run
-                c = pd.DataFrame()
+            except Exception as exc:  # noqa: BLE001 - one bad market shouldn't sink the run
+                print(f"  {row['ticker']}: {exc} (not cached, retried next run)", flush=True)
+                return pd.DataFrame(columns=COLS)
             if c.empty:
                 return pd.DataFrame([{**{k: math.nan for k in COLS}, "ticker": row["ticker"]}])
             return c[COLS]
 
         def write(parts):
             if parts:
-                pd.concat(parts, ignore_index=True).to_csv(f, mode="a", header=header[0], index=False)
-                header[0] = False
+                out = pd.concat(parts, ignore_index=True)
+                if len(out):
+                    out.to_csv(f, mode="a", header=header[0], index=False)
+                    header[0] = False
 
         buf = []
         with ThreadPoolExecutor(workers) as ex:
@@ -74,6 +78,8 @@ def lifetime_candles(markets: pd.DataFrame, cache: Path, series: str, period_int
                 if i and i % 500 == 0:
                     print(f"  {series} candles: {i}/{len(todo)}", flush=True)
         write(buf)
+    if not f.exists():
+        raise RuntimeError(f"no candles fetched for {series}")
     c = pd.read_csv(f).dropna(subset=["end_period_ts"])
     c["end_period_ts"] = c["end_period_ts"].astype("int64")
     return c.drop_duplicates(["ticker", "end_period_ts"], keep="last")
