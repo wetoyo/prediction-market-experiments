@@ -54,7 +54,15 @@ MONTHS = {m: i for i, m in enumerate(["JAN", "FEB", "MAR", "APR", "MAY", "JUN", 
 
 
 def icsa() -> pd.Series:
-    df = pd.read_csv(DATA / "ICSA.csv")
+    f = DATA / "ICSA.csv"
+    if not f.exists():
+        from shared.kalshi_settled import _vendor
+        _vendor()  # puts VENDORS_PATH on sys.path
+        from vendors.fred import csv_observations  # noqa: PLC0415
+
+        DATA.mkdir(parents=True, exist_ok=True)
+        csv_observations("ICSA").to_csv(f, index=False)
+    df = pd.read_csv(f)
     df.columns = ["date", "v"]
     return pd.Series(pd.to_numeric(df["v"], errors="coerce").to_numpy(), index=pd.to_datetime(df["date"])).dropna()
 

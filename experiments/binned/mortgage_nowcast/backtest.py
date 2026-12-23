@@ -53,6 +53,8 @@ MONTHS = {m: i for i, m in enumerate(["JAN", "FEB", "MAR", "APR", "MAY", "JUN", 
 def fred_csv(series_id: str) -> pd.Series:
     f = DATA / f"{series_id}.csv"
     if not f.exists():
+        from shared.kalshi_settled import _vendor
+        _vendor()  # puts VENDORS_PATH on sys.path
         from vendors.fred import csv_observations  # noqa: PLC0415
 
         csv_observations(series_id).rename(columns={"value": series_id})[["date", series_id]].to_csv(f, index=False)

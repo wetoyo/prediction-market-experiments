@@ -53,7 +53,15 @@ MONTHS = {m: i for i, m in enumerate(["JAN", "FEB", "MAR", "APR", "MAY", "JUN", 
 
 
 def fred_csv(series_id: str) -> pd.Series:
-    df = pd.read_csv(DATA / f"{series_id}.csv")
+    f = DATA / f"{series_id}.csv"
+    if not f.exists():
+        from shared.kalshi_settled import _vendor
+        _vendor()  # puts VENDORS_PATH on sys.path
+        from vendors.fred import csv_observations  # noqa: PLC0415
+
+        DATA.mkdir(parents=True, exist_ok=True)
+        csv_observations(series_id).to_csv(f, index=False)
+    df = pd.read_csv(f)
     df.columns = ["date", "v"]
     return pd.Series(pd.to_numeric(df["v"], errors="coerce").to_numpy(), index=pd.to_datetime(df["date"])).dropna()
 
