@@ -1,0 +1,34 @@
+1981 market-day snapshots across 22 meetings (2024-05-01 .. 2026-12-09)
+resolution mismatches (outcome-level): 0
+|Polymarket - Kalshi mid|: median 0.65c, p90 2.00c, p99 4.02c; Kalshi spread median 1.0c
+Brier on the last snapshot: Kalshi mid 0.0085, Polymarket 0.0077
+
+locked:  gap  | in-sample n, c/contract, p | out-of-sample n, c/contract, p
+  0.00 |   181   0.77  0.00 |   122   0.47  0.00
+  0.01 |    49   1.72  0.00 |    12   1.57  0.00
+  0.02 |    13   2.39  0.00 |     3   2.87  0.00
+  0.04 |     0    nan   nan |     0    nan   nan
+  0.06 |     0    nan   nan |     0    nan   nan
+  in-sample pick g=0.01: OOS {'n': 12, 'meetings': 5, 'pnl_c': np.float64(1.57), 'total': 0.19, 'hit': 1.0, 'p': 0.0}
+
+kalshi_follow:  gap  | in-sample n, c/contract, p | out-of-sample n, c/contract, p
+  0.00 |   318   3.75  0.05 |   365   3.57  0.00
+  0.01 |    92   8.23  0.04 |    47   7.81  0.00
+  0.02 |    29  11.09  0.04 |     3  41.05  0.00
+  0.04 |     0    nan   nan |     0    nan   nan
+  0.06 |     0    nan   nan |     0    nan   nan
+  in-sample pick g=0.01: OOS {'n': 47, 'meetings': 8, 'pnl_c': np.float64(7.81), 'total': 3.67, 'hit': 0.957, 'p': 0.0}
+
+poly_follow:  gap  | in-sample n, c/contract, p | out-of-sample n, c/contract, p
+  0.00 |   496  -3.32  0.98 |   580  -2.31  0.85
+  0.01 |   218  -6.03  0.98 |   141  -3.89  0.80
+  0.02 |    93 -13.45  0.99 |    16 -12.72  0.96
+  0.04 |    14 -33.48  1.00 |     3 -38.18  1.00
+  0.06 |     1  67.00   nan |     1 -45.00   nan
+  in-sample pick g=0.0: OOS {'n': 580, 'meetings': 11, 'pnl_c': np.float64(-2.31), 'total': -13.37, 'hit': 0.184, 'p': 0.854}
+
+Brier(Kalshi mid) - Brier(Polymarket) where they differ by >= 1c: {'is': {'n': 354, 'meetings': 11, 'kalshi_minus_poly': 0.0035, 'p_poly_not_better': 0.008}, 'oos': {'n': 346, 'meetings': 11, 'kalshi_minus_poly': 0.0013, 'p_poly_not_better': 0.143}}
+next-day move toward the other venue (c, gaps >= 1c): {'kalshi_toward_poly': 0.81, 'poly_toward_kalshi': -0.17, 'n': 686}
+control, buy every Kalshi favourite at the ask: {'is': {'n': 295, 'pnl_c': -0.05, 'p': 0.474}, 'oos': {'n': 311, 'pnl_c': 5.43, 'p': 0.028}}
+
+locked pairs under $1 at any gap: {'snapshots': 303, 'meetings': 22, 'median_edge_c': 0.46, 'max_edge_c': 3.25}

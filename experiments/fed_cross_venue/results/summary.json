@@ -1,0 +1,357 @@
+{
+  "snapshots": 1981,
+  "meetings": 22,
+  "resolution_mismatch_markets": 0,
+  "abs_gap_c": {
+    "p50": 0.65,
+    "p90": 2.0,
+    "p99": 4.02
+  },
+  "kalshi_spread_median_c": 1.0,
+  "brier_last": {
+    "kalshi_mid": 0.0085,
+    "polymarket": 0.0077
+  },
+  "is_meetings": 11,
+  "oos_meetings": 11,
+  "results": {
+    "locked": {
+      "0.0": {
+        "is": {
+          "n": 181,
+          "meetings": 11,
+          "pnl_c": 0.77,
+          "total": 1.39,
+          "hit": 1.0,
+          "p": 0.0
+        },
+        "oos": {
+          "n": 122,
+          "meetings": 11,
+          "pnl_c": 0.47,
+          "total": 0.58,
+          "hit": 1.0,
+          "p": 0.0
+        }
+      },
+      "0.01": {
+        "is": {
+          "n": 49,
+          "meetings": 6,
+          "pnl_c": 1.72,
+          "total": 0.84,
+          "hit": 1.0,
+          "p": 0.0
+        },
+        "oos": {
+          "n": 12,
+          "meetings": 5,
+          "pnl_c": 1.57,
+          "total": 0.19,
+          "hit": 1.0,
+          "p": 0.0
+        }
+      },
+      "0.02": {
+        "is": {
+          "n": 13,
+          "meetings": 5,
+          "pnl_c": 2.39,
+          "total": 0.31,
+          "hit": 1.0,
+          "p": 0.0
+        },
+        "oos": {
+          "n": 3,
+          "meetings": 2,
+          "pnl_c": 2.87,
+          "total": 0.09,
+          "hit": 1.0,
+          "p": 0.0
+        }
+      },
+      "0.04": {
+        "is": {
+          "n": 0,
+          "meetings": 0
+        },
+        "oos": {
+          "n": 0,
+          "meetings": 0
+        }
+      },
+      "0.06": {
+        "is": {
+          "n": 0,
+          "meetings": 0
+        },
+        "oos": {
+          "n": 0,
+          "meetings": 0
+        }
+      },
+      "pick": {
+        "gap": 0.01,
+        "is": {
+          "n": 49,
+          "meetings": 6,
+          "pnl_c": 1.72,
+          "total": 0.84,
+          "hit": 1.0,
+          "p": 0.0
+        },
+        "oos": {
+          "n": 12,
+          "meetings": 5,
+          "pnl_c": 1.57,
+          "total": 0.19,
+          "hit": 1.0,
+          "p": 0.0
+        }
+      }
+    },
+    "kalshi_follow": {
+      "0.0": {
+        "is": {
+          "n": 318,
+          "meetings": 11,
+          "pnl_c": 3.75,
+          "total": 11.93,
+          "hit": 0.575,
+          "p": 0.052
+        },
+        "oos": {
+          "n": 365,
+          "meetings": 11,
+          "pnl_c": 3.57,
+          "total": 13.02,
+          "hit": 0.934,
+          "p": 0.0
+        }
+      },
+      "0.01": {
+        "is": {
+          "n": 92,
+          "meetings": 9,
+          "pnl_c": 8.23,
+          "total": 7.57,
+          "hit": 0.63,
+          "p": 0.04
+        },
+        "oos": {
+          "n": 47,
+          "meetings": 8,
+          "pnl_c": 7.81,
+          "total": 3.67,
+          "hit": 0.957,
+          "p": 0.0
+        }
+      },
+      "0.02": {
+        "is": {
+          "n": 29,
+          "meetings": 5,
+          "pnl_c": 11.09,
+          "total": 3.22,
+          "hit": 0.655,
+          "p": 0.045
+        },
+        "oos": {
+          "n": 3,
+          "meetings": 2,
+          "pnl_c": 41.05,
+          "total": 1.23,
+          "hit": 1.0,
+          "p": 0.0
+        }
+      },
+      "0.04": {
+        "is": {
+          "n": 0,
+          "meetings": 0
+        },
+        "oos": {
+          "n": 0,
+          "meetings": 0
+        }
+      },
+      "0.06": {
+        "is": {
+          "n": 0,
+          "meetings": 0
+        },
+        "oos": {
+          "n": 0,
+          "meetings": 0
+        }
+      },
+      "pick": {
+        "gap": 0.01,
+        "is": {
+          "n": 92,
+          "meetings": 9,
+          "pnl_c": 8.23,
+          "total": 7.57,
+          "hit": 0.63,
+          "p": 0.04
+        },
+        "oos": {
+          "n": 47,
+          "meetings": 8,
+          "pnl_c": 7.81,
+          "total": 3.67,
+          "hit": 0.957,
+          "p": 0.0
+        }
+      }
+    },
+    "poly_follow": {
+      "0.0": {
+        "is": {
+          "n": 496,
+          "meetings": 11,
+          "pnl_c": -3.32,
+          "total": -16.49,
+          "hit": 0.423,
+          "p": 0.976
+        },
+        "oos": {
+          "n": 580,
+          "meetings": 11,
+          "pnl_c": -2.31,
+          "total": -13.37,
+          "hit": 0.184,
+          "p": 0.854
+        }
+      },
+      "0.01": {
+        "is": {
+          "n": 218,
+          "meetings": 11,
+          "pnl_c": -6.03,
+          "total": -13.14,
+          "hit": 0.367,
+          "p": 0.979
+        },
+        "oos": {
+          "n": 141,
+          "meetings": 10,
+          "pnl_c": -3.89,
+          "total": -5.48,
+          "hit": 0.163,
+          "p": 0.795
+        }
+      },
+      "0.02": {
+        "is": {
+          "n": 93,
+          "meetings": 6,
+          "pnl_c": -13.45,
+          "total": -12.5,
+          "hit": 0.269,
+          "p": 0.993
+        },
+        "oos": {
+          "n": 16,
+          "meetings": 7,
+          "pnl_c": -12.72,
+          "total": -2.04,
+          "hit": 0.125,
+          "p": 0.962
+        }
+      },
+      "0.04": {
+        "is": {
+          "n": 14,
+          "meetings": 3,
+          "pnl_c": -33.48,
+          "total": -4.69,
+          "hit": 0.143,
+          "p": 1.0
+        },
+        "oos": {
+          "n": 3,
+          "meetings": 2,
+          "pnl_c": -38.18,
+          "total": -1.15,
+          "hit": 0.0,
+          "p": 1.0
+        }
+      },
+      "0.06": {
+        "is": {
+          "n": 1,
+          "meetings": 1,
+          "pnl_c": 67.0,
+          "total": 0.67,
+          "hit": 1.0,
+          "p": NaN
+        },
+        "oos": {
+          "n": 1,
+          "meetings": 1,
+          "pnl_c": -45.0,
+          "total": -0.45,
+          "hit": 0.0,
+          "p": NaN
+        }
+      },
+      "pick": {
+        "gap": 0.0,
+        "is": {
+          "n": 496,
+          "meetings": 11,
+          "pnl_c": -3.32,
+          "total": -16.49,
+          "hit": 0.423,
+          "p": 0.976
+        },
+        "oos": {
+          "n": 580,
+          "meetings": 11,
+          "pnl_c": -2.31,
+          "total": -13.37,
+          "hit": 0.184,
+          "p": 0.854
+        }
+      }
+    }
+  },
+  "disagreement_brier": {
+    "is": {
+      "n": 354,
+      "meetings": 11,
+      "kalshi_minus_poly": 0.0035,
+      "p_poly_not_better": 0.008
+    },
+    "oos": {
+      "n": 346,
+      "meetings": 11,
+      "kalshi_minus_poly": 0.0013,
+      "p_poly_not_better": 0.143
+    }
+  },
+  "next_day_closure_c": {
+    "kalshi_toward_poly": 0.81,
+    "poly_toward_kalshi": -0.17,
+    "n": 686
+  },
+  "control_buy_every_kalshi_favourite": {
+    "is": {
+      "n": 295,
+      "pnl_c": -0.05,
+      "p": 0.474
+    },
+    "oos": {
+      "n": 311,
+      "pnl_c": 5.43,
+      "p": 0.028
+    }
+  },
+  "locked_any": {
+    "snapshots": 303,
+    "meetings": 22,
+    "median_edge_c": 0.46,
+    "max_edge_c": 3.25
+  }
+}

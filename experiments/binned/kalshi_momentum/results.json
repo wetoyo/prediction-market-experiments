@@ -1,0 +1,211 @@
+{
+  "split": "2026-04-01",
+  "n_markets": 1116,
+  "slope": {
+    "is": {
+      "slope": 0.482,
+      "ci": [
+        -0.049,
+        1.097
+      ],
+      "n": 361,
+      "moved_5c_share": 0.252
+    },
+    "oos": {
+      "slope": 0.104,
+      "ci": [
+        -0.21,
+        0.387
+      ],
+      "n": 755,
+      "moved_5c_share": 0.366
+    }
+  },
+  "grid_is": [
+    {
+      "threshold": 0.05,
+      "mode": "momentum",
+      "is": {
+        "n": 91,
+        "events": 26,
+        "mean_c": 6.28,
+        "ci_c": [
+          -6.24,
+          17.81
+        ],
+        "p": 0.137
+      },
+      "oos": {
+        "n": 276,
+        "events": 53,
+        "mean_c": -2.65,
+        "ci_c": [
+          -9.9,
+          4.78
+        ],
+        "p": 0.757
+      },
+      "oos_by_category": {
+        "Economics": {
+          "count": 74,
+          "mean": 0.1527
+        },
+        "Entertainment": {
+          "count": 36,
+          "mean": -0.1809
+        },
+        "Financials": {
+          "count": 28,
+          "mean": -0.1097
+        },
+        "Politics": {
+          "count": 30,
+          "mean": -0.1319
+        },
+        "Science and Technology": {
+          "count": 108,
+          "mean": -0.0471
+        }
+      },
+      "oos_reference": {
+        "n": 276,
+        "events": 53,
+        "mean_c": -2.65,
+        "ci_c": [
+          -9.9,
+          4.78
+        ],
+        "p": 0.757
+      }
+    },
+    {
+      "threshold": 0.05,
+      "mode": "reversal",
+      "is": {
+        "n": 91,
+        "events": 26,
+        "mean_c": -12.4,
+        "ci_c": [
+          -23.98,
+          -0.15
+        ],
+        "p": 0.981
+      },
+      "oos_reference": {
+        "n": 276,
+        "events": 53,
+        "mean_c": -1.78,
+        "ci_c": [
+          -9.09,
+          5.47
+        ],
+        "p": 0.686
+      }
+    },
+    {
+      "threshold": 0.1,
+      "mode": "momentum",
+      "is": {
+        "n": 42,
+        "events": 16,
+        "mean_c": 5.27,
+        "ci_c": [
+          -10.44,
+          19.43
+        ],
+        "p": 0.233
+      },
+      "oos_reference": {
+        "n": 183,
+        "events": 46,
+        "mean_c": 0.95,
+        "ci_c": [
+          -9.26,
+          10.19
+        ],
+        "p": 0.422
+      }
+    },
+    {
+      "threshold": 0.1,
+      "mode": "reversal",
+      "is": {
+        "n": 42,
+        "events": 16,
+        "mean_c": -11.76,
+        "ci_c": [
+          -25.65,
+          3.91
+        ],
+        "p": 0.95
+      },
+      "oos_reference": {
+        "n": 183,
+        "events": 46,
+        "mean_c": -5.67,
+        "ci_c": [
+          -14.91,
+          4.63
+        ],
+        "p": 0.877
+      }
+    }
+  ],
+  "pick_rule": "no candidate reached 100 in-sample trades; best in-sample mean of all four (small sample)",
+  "pick": {
+    "threshold": 0.05,
+    "mode": "momentum",
+    "is": {
+      "n": 91,
+      "events": 26,
+      "mean_c": 6.28,
+      "ci_c": [
+        -6.24,
+        17.81
+      ],
+      "p": 0.137
+    },
+    "oos": {
+      "n": 276,
+      "events": 53,
+      "mean_c": -2.65,
+      "ci_c": [
+        -9.9,
+        4.78
+      ],
+      "p": 0.757
+    },
+    "oos_by_category": {
+      "Economics": {
+        "count": 74,
+        "mean": 0.1527
+      },
+      "Entertainment": {
+        "count": 36,
+        "mean": -0.1809
+      },
+      "Financials": {
+        "count": 28,
+        "mean": -0.1097
+      },
+      "Politics": {
+        "count": 30,
+        "mean": -0.1319
+      },
+      "Science and Technology": {
+        "count": 108,
+        "mean": -0.0471
+      }
+    },
+    "oos_reference": {
+      "n": 276,
+      "events": 53,
+      "mean_c": -2.65,
+      "ci_c": [
+        -9.9,
+        4.78
+      ],
+      "p": 0.757
+    }
+  }
+}

@@ -1,0 +1,36 @@
+KXINXU 319 events, 24734 markets, 46 days; median |settle - Yahoo bar close at T| 0.00; median event volume 167927 contracts
+
+== 5-min bars, lag 1 min (ref 1-6 min old) (split 2026-11-20 ET) ==
+sigma (log) by offset, in sample: 5m 13.2 bp, 15m 17.9 bp, 30m 20.7 bp, 60m 29.9 bp
+  Brier 60m (spread<=5c): IS n=2495 model 0.1157 mid 0.1029 | OOS n=1753 model 0.1317 mid 0.1248
+  Brier 30m (spread<=5c): IS n=2060 model 0.1257 mid 0.1112 | OOS n=1512 model 0.1206 mid 0.1100
+  Brier 15m (spread<=5c): IS n=1777 model 0.1310 mid 0.1083 | OOS n=1336 model 0.1390 mid 0.1207
+  Brier  5m (spread<=5c): IS n=849 model 0.1514 mid 0.0987 | OOS n=639 model 0.1679 mid 0.1232
+  pick {'offset': 60.0, 'min_edge': 0.1} from 16 cells
+   IS: n=741 mean -0.98c/contract CI [-6.68, +4.71] p=0.631 hit 0.27 days=29
+  OOS: n=460 mean +0.59c/contract CI [-10.16, +9.66] p=0.451 hit 0.51 days=16
+  OOS grid (all cells, for reference): 5m/0c n=712 -4.6c; 5m/2c n=561 -5.2c; 5m/5c n=465 -5.1c; 5m/10c n=354 -4.9c; 15m/0c n=1249 -1.0c; 15m/2c n=944 -0.5c; 15m/5c n=724 +0.3c; 15m/10c n=452 +0.0c; 30m/0c n=1338 -1.8c; 30m/2c n=941 -2.6c; 30m/5c n=659 -2.8c; 30m/10c n=354 +0.6c; 60m/0c n=1678 -1.1c; 60m/2c n=1156 -1.0c; 60m/5c n=804 +0.2c; 60m/10c n=460 +0.6c
+
+== placebo: 5-min bars, ref 30 min stale (split 2026-11-20 ET) ==
+sigma (log) by offset, in sample: 5m 34.0 bp, 15m 35.5 bp, 30m 29.9 bp, 60m 50.1 bp
+  Brier 60m (spread<=5c): IS n=2495 model 0.1675 mid 0.1029 | OOS n=1753 model 0.1914 mid 0.1248
+  Brier 30m (spread<=5c): IS n=2060 model 0.1681 mid 0.1112 | OOS n=1512 model 0.1837 mid 0.1100
+  Brier 15m (spread<=5c): IS n=1777 model 0.2009 mid 0.1083 | OOS n=1336 model 0.2007 mid 0.1207
+  Brier  5m (spread<=5c): IS n=849 model 0.2327 mid 0.0987 | OOS n=639 model 0.2250 mid 0.1232
+  pick {'offset': 5.0, 'min_edge': 0.02} from 16 cells
+   IS: n=978 mean +0.37c/contract CI [-3.00, +3.97] p=0.390 hit 0.25 days=30
+  OOS: n=671 mean -0.28c/contract CI [-5.34, +4.96] p=0.519 hit 0.27 days=16
+  OOS grid (all cells, for reference): 5m/0c n=749 -0.1c; 5m/2c n=671 -0.3c; 5m/5c n=613 +0.1c; 5m/10c n=532 +0.1c; 15m/0c n=1323 +1.8c; 15m/2c n=1171 +2.4c; 15m/5c n=1056 +2.5c; 15m/10c n=882 +2.0c; 30m/0c n=1424 -1.9c; 30m/2c n=1192 -2.2c; 30m/5c n=997 -2.8c; 30m/10c n=794 -3.0c; 60m/0c n=1712 -8.8c; 60m/2c n=1452 -10.7c; 60m/5c n=1224 -11.7c; 60m/10c n=913 -13.7c
+
+1-minute bars cover 18 days (122 events)
+
+== 1-min bars, lag 1 min (ref 1-2 min old) (split 2026-12-02 ET) ==
+sigma (log) by offset, in sample: 5m 19.2 bp, 15m 27.3 bp, 30m 25.5 bp, 60m 45.2 bp
+  Brier 60m (spread<=5c): IS n=1190 model 0.1186 mid 0.1152 | OOS n=813 model 0.1434 mid 0.1360
+  Brier 30m (spread<=5c): IS n=1022 model 0.1017 mid 0.1004 | OOS n=734 model 0.1354 mid 0.1248
+  Brier 15m (spread<=5c): IS n=875 model 0.1147 mid 0.1105 | OOS n=652 model 0.1386 mid 0.1276
+  Brier  5m (spread<=5c): IS n=436 model 0.1364 mid 0.1220 | OOS n=298 model 0.1447 mid 0.1261
+  pick {'offset': 30.0, 'min_edge': 0.05} from 16 cells
+   IS: n=300 mean +1.74c/contract CI [-8.02, +10.02] p=0.326 hit 0.59 days=9
+  OOS: n=278 mean -6.72c/contract CI [-13.60, +0.11] p=0.972 hit 0.19 days=9
+  OOS grid (all cells, for reference): 5m/0c n=333 +0.5c; 5m/2c n=294 +1.4c; 5m/5c n=254 +2.8c; 5m/10c n=185 +3.4c; 15m/0c n=567 -0.2c; 15m/2c n=462 +0.2c; 15m/5c n=359 -0.3c; 15m/10c n=237 +0.2c; 30m/0c n=584 -3.3c; 30m/2c n=433 -5.7c; 30m/5c n=278 -6.7c; 30m/10c n=115 -0.7c; 60m/0c n=695 -2.3c; 60m/2c n=544 -0.8c; 60m/5c n=400 +0.7c; 60m/10c n=231 +1.2c
