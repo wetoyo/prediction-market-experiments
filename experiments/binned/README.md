@@ -18,11 +18,17 @@ if something changes (a new signal, cheaper fees, more history).
 | `gas_passthrough/` | Kalshi AAA gas-price markets (KXAAAGASW, KXAAAGASM): a 14-day move in wholesale gasoline (FRED DGASNYH) predicts where the AAA price settles versus the market's median 48h/96h before close. | No pass-through effect: across 64-67 events the slope is −0.011 (t −1.9, wrong sign) at 48h and 0.002 (t 0.1) at 96h; trading the model lost about 4c/contract out of sample (p 0.83-0.87). | 2026-12-13 |
 | `kalshi_momentum/` | Price momentum or reversal: a 2-day move (mid at listing+72h minus listing+24h) in the top non-daily series of six categories predicts the outcome. | Slope of outcome-minus-price on the move 0.10 out of sample (CI −0.21 to 0.39); in-sample pick (momentum, moves ≥ 5c) −2.7c/contract out of sample (p 0.76). | 2026-12-13 |
 | `dutch_book/` | Buy every YES (or every NO) in a complete Kalshi bracket set when the set costs less than it pays after fees (NYC high temperature, 10-year yield, Fed decision). | Locks exist in 0.9% of NYC-temperature hours, median 0.6c per set, 91% gone within the hour; 2 in 180 yield days, none in 17 Fed meetings. Size behind the quotes unknown. | 2026-12-14 |
+| `inxu_stale_quote/` | Price Kalshi's hourly S&P 500 above/below strikes (KXINXU) off the index 1-6 minutes earlier and trade the disagreements. | The Kalshi mid beats the model on Brier at every offset; the in-sample pick made +0.6c out of sample with 5-minute bars (p 0.45) and −6.7c with 1-minute bars (p 0.97). | 2026-12-15 |
+| `tenyear_hourly/` | Retest of tnote_stale_quote on the hourly 10-year yield markets (KX10YRRATEH, Pyth-settled), priced off 10-year note futures. | Median event trades zero contracts and spreads are 14c; the futures model lost in every cell (−4.2c OOS pick, opening-value placebo −12.2c). | 2026-12-15 |
+| `inx15m_carryover/` | The previous 15 minutes of the S&P 500 predict Kalshi's next 15-minute up/down window (KXINX15M) beyond the opening price. | No carryover in sample (45.3% up after up and after down); out of sample −0.5c/contract, p 0.61. | 2026-12-15 |
 
 `weather_longshot`, `sports_favorite`, `politics_longshot`, `gas_passthrough` and `kalshi_momentum` share `../shared/kalshi_settled.py` and need the
 `kalshi_history` vendor from wetoyo/vendors (`pip install -e <vendors>` or `VENDORS_PATH=<vendors>`).
 `polymarket_deadline` uses that file's bootstrap and bands and needs the `polymarket_history` vendor the
 same way.
+
+`inxu_stale_quote`, `tenyear_hourly` and `inx15m_carryover` share `../shared/kalshi_minute.py` (one-minute
+quotes through the `kalshi_history` vendor's `batch_candlesticks` dataset).
 
 Run a binned trade's backtest from its own folder, as before, e.g.
 `cd fed_longshot && python backtest.py` or
