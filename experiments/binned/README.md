@@ -14,9 +14,14 @@ if something changes (a new signal, cheaper fees, more history).
 | `weather_longshot/` | Taker trade by price band on Kalshi daily-high temperature brackets (NYC, CHI, MIA, AUS) at 10am local on the day. | Cheap brackets are slightly overpriced (about 1c), but buying NO after spread and fee makes +0.2-0.4c and the in-sample pick lost 0.3c out of sample (p = 0.60). | 2026-12-12 |
 | `sports_favorite/` | Favourite-longshot bias in Kalshi NBA/NHL/NFL/MLB game markets, quote about 4h before close. | Pre-game prices are calibrated; no band clears the fee (favourites −3.1c, underdogs −1.3c); in-sample pick +1.0c OOS on 33 games, p = 0.43. | 2026-12-12 |
 | `politics_longshot/` | Buy NO on cheap contracts in Kalshi's top-60 politics series, a day after listing. | +1.4c in sample (no longshot won), −1.7c out of sample on 200 markets (p = 0.91). | 2026-12-12 |
+| `polymarket_deadline/` | Polymarket "will X happen by <date>" markets overprice YES; buy NO 7/14/30 days before the end date by YES band (1.5c half-spread, no fee). | In-sample pick (YES at 0.10-0.20, 14d) −0.2c out of sample (p = 0.52); buying NO in every band made −2.1c/−0.4c/+0.7c at 7/14/30d out of sample. Deadline markets are about as calibrated as the control group. | 2026-12-13 |
+| `gas_passthrough/` | Kalshi AAA gas-price markets (KXAAAGASW, KXAAAGASM): a 14-day move in wholesale gasoline (FRED DGASNYH) predicts where the AAA price settles versus the market's median 48h/96h before close. | No pass-through effect: across 64-67 events the slope is −0.011 (t −1.9, wrong sign) at 48h and 0.002 (t 0.1) at 96h; trading the model lost about 4c/contract out of sample (p 0.83-0.87). | 2026-12-13 |
+| `kalshi_momentum/` | Price momentum or reversal: a 2-day move (mid at listing+72h minus listing+24h) in the top non-daily series of six categories predicts the outcome. | Slope of outcome-minus-price on the move 0.10 out of sample (CI −0.21 to 0.39); in-sample pick (momentum, moves ≥ 5c) −2.7c/contract out of sample (p 0.76). | 2026-12-13 |
 
-`weather_longshot`, `sports_favorite` and `politics_longshot` share `../shared/kalshi_settled.py` and need the
+`weather_longshot`, `sports_favorite`, `politics_longshot`, `gas_passthrough` and `kalshi_momentum` share `../shared/kalshi_settled.py` and need the
 `kalshi_history` vendor from wetoyo/vendors (`pip install -e <vendors>` or `VENDORS_PATH=<vendors>`).
+`polymarket_deadline` uses that file's bootstrap and bands and needs the `polymarket_history` vendor the
+same way.
 
 Run a binned trade's backtest from its own folder, as before, e.g.
 `cd fed_longshot && python backtest.py` or
