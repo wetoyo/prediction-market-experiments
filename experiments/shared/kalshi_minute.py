@@ -49,7 +49,8 @@ def event_minute_candles(markets: pd.DataFrame, cache: Path, series: str, per_se
     """One-minute candles for every market, fetched one event at a time and cached per series.
 
     Resumable: events already in the cache are skipped; an event that returned nothing is
-    recorded with an empty row so it isn't asked again. ``window_s`` keeps only the last
+    recorded with an empty row so it isn't asked again; a failed request is not recorded, so
+    the next run retries it. ``window_s`` keeps only the last
     ``window_s`` seconds before close (plus ``lead_s``), for long-lived events.
     """
     cache.mkdir(parents=True, exist_ok=True)
@@ -71,8 +72,8 @@ def event_minute_candles(markets: pd.DataFrame, cache: Path, series: str, per_se
         try:
             c = v.fetch("batch_candlesticks", tickers=list(g["ticker"]), start=start, end=end, period_interval=1)
         except Exception as exc:  # noqa: BLE001 - one bad event shouldn't sink the run
-            print(f"  {ev}: {exc}", flush=True)
-            c = pd.DataFrame()
+            print(f"  {ev}: {exc} (not cached, retried next run)", flush=True)
+            continue
         if c.empty:
             c = pd.DataFrame([{**{k: math.nan for k in COLS}, "ticker": ""}])
         c = c[COLS].copy()
@@ -81,6 +82,8 @@ def event_minute_candles(markets: pd.DataFrame, cache: Path, series: str, per_se
         header = False
         if i and i % 100 == 0:
             print(f"  {series}: {i}/{len(todo)} events", flush=True)
+    if not f.exists():
+        raise RuntimeError(f"no candles fetched for {series}")
     c = pd.read_csv(f).dropna(subset=["end_period_ts"])
     c["end_period_ts"] = c["end_period_ts"].astype("int64")
     return c.drop_duplicates(["ticker", "end_period_ts"], keep="last").sort_values(["ticker", "end_period_ts"])
