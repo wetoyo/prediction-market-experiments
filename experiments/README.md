@@ -40,6 +40,8 @@ account-level reconciler checks the slices sum to the real balance.
   2026-12-12 calibration studies in `binned/`.
 - `shared/kalshi_minute.py` -- one-minute quotes for hourly and 15-minute Kalshi series (no key, no orders)
   for the 2026-12-15 studies in `binned/`.
+- `shared/mention_markets.py` -- outcome-safe entry times and word matching for Kalshi
+  mention markets ("what will X say?"), used by `binned/mention_longshot` and `binned/mention_persistence`.
 - `shared/tagged_ledger.py` -- its wiring for runners whose GTC orders can
   rest and fill later (btc_implied_prob, golf_field_alpha). resolution_alpha
   (IOC only) books fills from the POST response in its own `order_manager.py`.

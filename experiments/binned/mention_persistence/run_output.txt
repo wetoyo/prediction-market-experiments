@@ -1,0 +1,45 @@
+earnings mention markets 7991 in 575 calls, 175 companies; clean calls 568
+  quotes: 1000/7886
+  quotes: 2000/7886
+  quotes: 3000/7886
+  quotes: 4000/7886
+  quotes: 5000/7886
+  quotes: 6000/7886
+  quotes: 7000/7886
+quoted (spread <= 0.10): 6742 markets; IS 2789 OOS 3953; with a prior 3788
+
+calibration is:
+                       n  mean_mid  yes_rate  pnl_yes_c  pnl_no_c  resid_c
+grp                                                                       
+new word            1570     0.608     0.573     -7.038    -0.088   -3.501
+not said last call   468     0.359     0.303     -9.107     2.131   -5.574
+said last call       751     0.797     0.760     -6.460     0.785   -3.697
+residual(said) - residual(not said): +1.88c [-3.53, +7.11]
+
+calibration oos:
+                       n  mean_mid  yes_rate  pnl_yes_c  pnl_no_c  resid_c
+grp                                                                       
+new word            1384     0.559     0.558     -2.773    -2.471   -0.159
+not said last call  1177     0.258     0.223     -6.371     0.842   -3.549
+said last call      1392     0.709     0.681     -5.524    -0.036   -2.791
+residual(said) - residual(not said): +0.76c [-2.37, +3.87]
+
+rule grid (P&L per contract after fees):
+  yes all      IS {'n': 751, 'events': 140, 'pnl_c': -6.46, 'lo_c': -9.34, 'hi_c': -3.62, 'p': 1.0}
+               OOS {'n': 1392, 'events': 241, 'pnl_c': -5.52, 'lo_c': -7.94, 'hi_c': -3.18, 'p': 1.0}
+  yes <30c     IS {'n': 10, 'events': 10, 'pnl_c': 0.16, 'lo_c': -22.66, 'hi_c': 30.47, 'p': 0.4502}
+               OOS {'n': 77, 'events': 65, 'pnl_c': -4.74, 'lo_c': -12.81, 'hi_c': 3.97, 'p': 0.8656}
+  yes 30-70c   IS {'n': 162, 'events': 90, 'pnl_c': -12.16, 'lo_c': -19.6, 'hi_c': -4.8, 'p': 0.9998}
+               OOS {'n': 487, 'events': 206, 'pnl_c': -8.24, 'lo_c': -12.91, 'hi_c': -3.83, 'p': 0.9998}
+  yes >70c     IS {'n': 579, 'events': 140, 'pnl_c': -4.98, 'lo_c': -7.91, 'hi_c': -2.2, 'p': 0.9994}
+               OOS {'n': 828, 'events': 234, 'pnl_c': -4.0, 'lo_c': -6.41, 'hi_c': -1.52, 'p': 0.9982}
+  no all       IS {'n': 468, 'events': 127, 'pnl_c': 2.13, 'lo_c': -2.34, 'hi_c': 6.3, 'p': 0.1668}
+               OOS {'n': 1177, 'events': 234, 'pnl_c': 0.84, 'lo_c': -1.43, 'hi_c': 3.09, 'p': 0.2368}
+  no <30c      IS {'n': 212, 'events': 100, 'pnl_c': 1.64, 'lo_c': -3.39, 'hi_c': 6.09, 'p': 0.2428}
+               OOS {'n': 816, 'events': 219, 'pnl_c': 0.26, 'lo_c': -2.05, 'hi_c': 2.51, 'p': 0.4114}
+  no 30-70c    IS {'n': 230, 'events': 104, 'pnl_c': 3.83, 'lo_c': -2.41, 'hi_c': 9.76, 'p': 0.1116}
+               OOS {'n': 319, 'events': 171, 'pnl_c': 1.06, 'lo_c': -3.94, 'hi_c': 5.91, 'p': 0.332}
+  no >70c      IS {'n': 26, 'events': 25, 'pnl_c': -8.87, 'lo_c': -20.75, 'hi_c': 6.21, 'p': 0.9162}
+               OOS {'n': 42, 'events': 35, 'pnl_c': 10.41, 'lo_c': -3.97, 'hi_c': 26.37, 'p': 0.0984}
+picked in sample: no 30-70c -> OOS {'n': 319, 'events': 171, 'pnl_c': 1.06, 'lo_c': -3.94, 'hi_c': 5.91, 'p': 0.332}
+placebo (random word from the previous call): mean +1.38c, share >= real 0.60

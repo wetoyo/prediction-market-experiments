@@ -24,9 +24,12 @@ if something changes (a new signal, cheaper fees, more history).
 | `mortgage_nowcast/` | Price Kalshi weekly 30-year mortgage rate markets (KXFRM, KX30YMORTW) with a 10-year Treasury nowcast fitted on 2000-2020 FRED data; trade Thursday morning. | The book beats the nowcast by far (Brier 0.065 vs 0.191 out of sample); the in-sample pick lost 5.0c/contract out of sample (p = 0.97). | 2026-12-16 |
 | `pce_from_cpi/` | Price Kalshi core PCE markets (KXPCECORE) with a core-CPI bridge, entering the day after CPI or 2 hours before release. | Bridge Brier 0.25 vs market 0.08 out of sample; +2.2c/contract on 23 releases, p = 0.32, no better than placebo. | 2026-12-16 |
 | `claims_naive/` | Price Kalshi weekly initial claims brackets (KXJOBLESS, KXJOBLESSCLAIMS) with a persistence forecast from the last four first prints. | Market Brier 0.096 vs 0.114 out of sample; in-sample pick -1.5c/contract out of sample (p = 0.67). | 2026-12-16 |
+| `gdpnow_kalshi/` | Price Kalshi GDP advance-estimate strikes (GDP, KXGDP) with a normal around the Atlanta Fed's final GDPNow nowcast; trade an hour before the release. | The book beats GDPNow on Brier out of sample (0.076 vs 0.111); the in-sample pick lost 4.3c/contract over 10 releases (p 0.71), no better than shuffled nowcasts. | 2026-12-17 |
+| `mention_longshot/` | Buy NO on overpriced YES in Kalshi "what will X say?" mention markets (ex earnings), the day before or an hour after listing. | Buying YES loses 1-14c in every band, but NO after spread and fee nets ~0: in-sample pick +0.7c out of sample (p 0.41), NO under 20c +0.2c. Lead: Trump speeches +4c on 104 trades. | 2026-12-17 |
+| `mention_persistence/` | Earnings-call mention markets: last quarter's result for the same company and word predicts this call beyond the price. | Already priced: residual difference +0.8c (CI −2.4 to +3.9) out of sample; in-sample pick +1.1c (p 0.33), below a random-word placebo. | 2026-12-17 |
 
 `weather_longshot`, `sports_favorite`, `politics_longshot`, `gas_passthrough`, `kalshi_momentum`,
-`mortgage_nowcast`, `pce_from_cpi` and `claims_naive` share
+`mortgage_nowcast`, `pce_from_cpi`, `claims_naive`, `gdpnow_kalshi` and the two `mention_*` studies share
 `../shared/kalshi_settled.py` (`mortgage_nowcast`, `pce_from_cpi` and `claims_naive` also
 `../shared/nowcast.py`) and need the
 `kalshi_history` vendor from wetoyo/vendors (`pip install -e <vendors>` or `VENDORS_PATH=<vendors>`).
