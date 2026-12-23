@@ -50,7 +50,9 @@ MAX_SPREAD = 0.15
 def fred(sid: str) -> pd.Series:
     f = DATA / f"{sid}.csv"
     if not f.exists():
-        from vendors.fred import csv_observations  # needs VENDORS_PATH on sys.path
+        from shared.kalshi_settled import _vendor
+        _vendor()  # puts VENDORS_PATH on sys.path
+        from vendors.fred import csv_observations
         csv_observations(sid).to_csv(f, index=False)
     df = pd.read_csv(f)
     return pd.Series(pd.to_numeric(df.iloc[:, 1], errors="coerce").to_numpy(),

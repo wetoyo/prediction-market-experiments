@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from shared.mention_markets import event_entry_times, norm_word, prior_result
+from mention_markets import event_entry_times, norm_word, prior_result
 
 
 def test_norm_word():

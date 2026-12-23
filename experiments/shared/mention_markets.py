@@ -23,11 +23,25 @@ Data: ``kalshi_history`` vendor in wetoyo/vendors (public API, no key) through
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 import pandas as pd
+import requests
 
 LEAD = pd.Timedelta(hours=24)
 AFTER_LISTING = pd.Timedelta(hours=1)
+
+
+def mention_series(cache: Path) -> list[str]:
+    """Tickers of every series in Kalshi's Mentions category, cached in ``series_list.csv``."""
+    f = cache / "series_list.csv"
+    if not f.exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        r = requests.get("https://api.elections.kalshi.com/trade-api/v2/series",
+                         params={"category": "Mentions"}, timeout=60)
+        r.raise_for_status()
+        pd.DataFrame({"ticker": sorted(s["ticker"] for s in r.json()["series"])}).to_csv(f, index=False)
+    return pd.read_csv(f).iloc[:, 0].tolist()
 
 
 def norm_word(s: str) -> str:
@@ -40,7 +54,7 @@ def norm_word(s: str) -> str:
 def event_entry_times(m: pd.DataFrame, lead: pd.Timedelta = LEAD,
                       after_listing: pd.Timedelta = AFTER_LISTING) -> pd.DataFrame:
     """One row per event: ``first_open``, ``last_close``, ``first_close``, ``entry``
-    (floored to the hour) and ``clean`` (no market closed by the entry)."""
+    (rounded up to the hour) and ``clean`` (no market closed by the entry)."""
     d = m.assign(open_time=pd.to_datetime(m["open_time"], utc=True, format="ISO8601"),
                  close_time=pd.to_datetime(m["close_time"], utc=True, format="ISO8601"))
     ev = d.groupby("event_ticker").agg(first_open=("open_time", "min"), last_close=("close_time", "max"),

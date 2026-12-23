@@ -37,7 +37,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(next(p for p in HERE.parents if (p / "shared" / "mention_markets.py").exists())))
 from shared.kalshi_settled import cluster_bootstrap_mean, quotes_at, settled_markets, trade_table  # noqa: E402
-from shared.mention_markets import event_entry_times, norm_word, prior_result  # noqa: E402
+from shared.mention_markets import event_entry_times, mention_series, norm_word, prior_result  # noqa: E402
 
 DATA = HERE / "data"
 SPLIT = pd.Timestamp("2026-06-01", tz="UTC")
@@ -46,7 +46,7 @@ MAX_SPREAD = 0.10
 
 
 def load() -> pd.DataFrame:
-    series = [s for s in pd.read_csv(DATA / "series_list.csv").iloc[:, 0] if s.startswith("KXEARNINGSMENTION")]
+    series = [s for s in mention_series(DATA) if s.startswith("KXEARNINGSMENTION")]
     m = settled_markets(series, DATA)
     m["word"] = m["yes_sub_title"].map(norm_word)
     m["y"] = (m["result"] == "yes").astype(int)

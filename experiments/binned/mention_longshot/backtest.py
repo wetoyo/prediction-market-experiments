@@ -34,7 +34,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(next(p for p in HERE.parents if (p / "shared" / "mention_markets.py").exists())))
 from shared.kalshi_settled import band_table, cluster_bootstrap_mean, pick_and_test, quotes_at, settled_markets, trade_table  # noqa: E402,E501
-from shared.mention_markets import event_entry_times  # noqa: E402
+from shared.mention_markets import event_entry_times, mention_series  # noqa: E402
 
 DATA = HERE / "data"
 SPLIT = pd.Timestamp("2026-06-01", tz="UTC")
@@ -53,7 +53,7 @@ def family(series: str) -> str:
 
 
 def main() -> None:
-    series = [s for s in pd.read_csv(DATA / "series_list.csv").iloc[:, 0] if not s.startswith("KXEARNINGSMENTION")]
+    series = [s for s in mention_series(DATA) if not s.startswith("KXEARNINGSMENTION")]
     m = settled_markets(series, DATA)
     ev = event_entry_times(m)
     clean = ev[ev["clean"]]
