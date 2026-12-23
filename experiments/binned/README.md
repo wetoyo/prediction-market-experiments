@@ -21,8 +21,14 @@ if something changes (a new signal, cheaper fees, more history).
 | `inxu_stale_quote/` | Price Kalshi's hourly S&P 500 above/below strikes (KXINXU) off the index 1-6 minutes earlier and trade the disagreements. | The Kalshi mid beats the model on Brier at every offset; the in-sample pick made +0.6c out of sample with 5-minute bars (p 0.45) and −6.7c with 1-minute bars (p 0.97). | 2026-12-15 |
 | `tenyear_hourly/` | Retest of tnote_stale_quote on the hourly 10-year yield markets (KX10YRRATEH, Pyth-settled), priced off 10-year note futures. | Median event trades zero contracts and spreads are 14c; the futures model lost in every cell (−4.2c OOS pick, opening-value placebo −12.2c). | 2026-12-15 |
 | `inx15m_carryover/` | The previous 15 minutes of the S&P 500 predict Kalshi's next 15-minute up/down window (KXINX15M) beyond the opening price. | No carryover in sample (45.3% up after up and after down); out of sample −0.5c/contract, p 0.61. | 2026-12-15 |
+| `mortgage_nowcast/` | Price Kalshi weekly 30-year mortgage rate markets (KXFRM, KX30YMORTW) with a 10-year Treasury nowcast fitted on 2000-2020 FRED data; trade Thursday morning. | The book beats the nowcast by far (Brier 0.065 vs 0.191 out of sample); the in-sample pick lost 5.0c/contract out of sample (p = 0.97). | 2026-12-16 |
+| `pce_from_cpi/` | Price Kalshi core PCE markets (KXPCECORE) with a core-CPI bridge, entering the day after CPI or 2 hours before release. | Bridge Brier 0.25 vs market 0.08 out of sample; +2.2c/contract on 23 releases, p = 0.32, no better than placebo. | 2026-12-16 |
+| `claims_naive/` | Price Kalshi weekly initial claims brackets (KXJOBLESS, KXJOBLESSCLAIMS) with a persistence forecast from the last four first prints. | Market Brier 0.096 vs 0.114 out of sample; in-sample pick -1.5c/contract out of sample (p = 0.67). | 2026-12-16 |
 
-`weather_longshot`, `sports_favorite`, `politics_longshot`, `gas_passthrough` and `kalshi_momentum` share `../shared/kalshi_settled.py` and need the
+`weather_longshot`, `sports_favorite`, `politics_longshot`, `gas_passthrough`, `kalshi_momentum`,
+`mortgage_nowcast`, `pce_from_cpi` and `claims_naive` share
+`../shared/kalshi_settled.py` (`mortgage_nowcast`, `pce_from_cpi` and `claims_naive` also
+`../shared/nowcast.py`) and need the
 `kalshi_history` vendor from wetoyo/vendors (`pip install -e <vendors>` or `VENDORS_PATH=<vendors>`).
 `polymarket_deadline` uses that file's bootstrap and bands and needs the `polymarket_history` vendor the
 same way.
