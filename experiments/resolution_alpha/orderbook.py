@@ -16,6 +16,8 @@ partial (or zero) fills instead of phantom liquidity.
 
 from dataclasses import dataclass, field
 
+from kalshi_gateway import BookSnapshot
+
 
 @dataclass
 class FillEstimate:
@@ -28,6 +30,8 @@ class FillEstimate:
 
 def _opposite_side_bids(orderbook_fp: dict, side: str) -> list[tuple[float, float]]:
     key = "no_dollars" if side == "yes" else "yes_dollars"
+    if type(orderbook_fp) is BookSnapshot:  # already floats, ascending
+        return orderbook_fp[key][::-1]
     raw_levels = orderbook_fp.get(key) or []
     levels = [(float(price), float(size)) for price, size in raw_levels]
     return sorted(levels, key=lambda level: level[0], reverse=True)  # highest bid (best) first

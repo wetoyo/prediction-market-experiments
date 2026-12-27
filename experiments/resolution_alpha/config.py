@@ -611,7 +611,10 @@ POLL_INTERVAL_SECONDS = _float_env("RESOLUTION_ALPHA_POLL_INTERVAL_SECONDS", 2.0
 # (ZERO_FILL_RETRY_SECONDS), so the only thing that speeds up is how soon a
 # fresh book/index value gets evaluated.
 EVENT_DRIVEN_EVAL = _bool_env("RESOLUTION_ALPHA_EVENT_DRIVEN_EVAL", True)
-EVENT_MIN_INTERVAL_SECONDS = _float_env("RESOLUTION_ALPHA_EVENT_MIN_INTERVAL_SECONDS", 0.1)
+# 10 ms since 2026-12-27: a pass takes about 0.5 ms in the compiled engine. Passes
+# that run in Python (~80 ms on the Pi) keep the old 100 ms.
+EVENT_MIN_INTERVAL_SECONDS = _float_env("RESOLUTION_ALPHA_EVENT_MIN_INTERVAL_SECONDS", 0.01)
+EVENT_MIN_INTERVAL_PYTHON_SECONDS = _float_env("RESOLUTION_ALPHA_EVENT_MIN_INTERVAL_PYTHON_SECONDS", 0.1)
 
 # After an IOC entry that filled 0 contracts (the book the walk read had
 # nothing marketable left by the time the order landed), wait this long
