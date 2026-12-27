@@ -622,6 +622,11 @@ class OrderManager:
         except OSError:
             logger.warning("[sim-bankroll] could not append to %s", config.SIM_BANKROLL_DIVERGENCE_LOG_PATH)
 
+    def prepare_order(self) -> None:
+        """Signs the next order ahead of time (live_engine.TradingClient). Sends nothing."""
+        if self._client is not None:
+            self._client.prepare_order()
+
     def get_shard_balances(self) -> dict[int, float]:
         """Per-exchange-shard available balance, in dollars, keyed by
         `exchange_index` (Kalshi Exchange Sharding). Collateral is local to a

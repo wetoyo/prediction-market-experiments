@@ -54,6 +54,7 @@ from config import (
     SIGMA_SAFETY_FACTOR,
     TAIL_SIGMA_DIFFUSION_FLOOR_FRAC,
 )
+from kalshi_gateway import live_engine_native
 
 
 def _normal_cdf(z: float) -> float:
@@ -90,6 +91,8 @@ def realized_vol_per_sqrt_second(history: list[tuple[float, float]]) -> float | 
     only happen from a genuinely stale/duplicate quote, not real price noise,
     so there's no arbitrary threshold to pick.
     """
+    if live_engine_native is not None:
+        return live_engine_native.realized_vol(history)
     if len(history) < 3:
         return None
     normalized_returns = []

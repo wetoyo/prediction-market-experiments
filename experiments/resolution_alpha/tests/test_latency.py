@@ -19,7 +19,8 @@ from ws_feed import KalshiWebsocketFeed
 # -- ws_feed.wait_for_update -------------------------------------------------
 
 def _delta(feed, price=0.05):
-    feed._apply_orderbook_delta({"market_ticker": "T", "side": "no", "price_dollars": str(price), "delta_fp": "1"})
+    feed._handle_message({"type": "orderbook_delta", "msg": {
+        "market_ticker": "T", "side": "no", "price_dollars": str(price), "delta_fp": "1"}})
 
 
 def test_wait_for_update_times_out_without_an_update():
@@ -44,9 +45,8 @@ def test_wait_for_update_wakes_on_an_index_tick_while_waiting():
 
         async def tick():
             await asyncio.sleep(0.01)
-            feed._apply_cfbenchmarks_value(
-                {"index_id": "BRTI", "data": '{"value": 100000.0, "time": %d}' % int(time.time() * 1000)}
-            )
+            feed._handle_message({"type": "cfbenchmarks_value", "msg": {
+                "index_id": "BRTI", "data": '{"value": 100000.0, "time": %d}' % int(time.time() * 1000)}})
         started = time.monotonic()
         asyncio.get_running_loop().create_task(tick())
         woke = await feed.wait_for_update(5.0)
@@ -93,13 +93,13 @@ def _history(n=60, end=None):
 def test_spot_and_vol_computed_once_per_new_sample_across_markets():
     runner._spot_vol_cache.clear()
     ws = _CountingWsFeed(_history())
-    a = runner._spot_and_vol(_market("A"), spot_feed=None, ws_feed=ws)
-    b = runner._spot_and_vol(_market("B"), spot_feed=None, ws_feed=ws)
+    a = runner._spot_and_vol("BTC", spot_feed=None, ws_feed=ws)
+    b = runner._spot_and_vol("BTC", spot_feed=None, ws_feed=ws)
     assert a is b and ws.history_calls == 1
     assert a[3] is not None and a[1] == ws.history[-1][1]
 
     ws.history.append((ws.history[-1][0] + 1.0, 100_020.0))
-    c = runner._spot_and_vol(_market("A"), spot_feed=None, ws_feed=ws)
+    c = runner._spot_and_vol("BTC", spot_feed=None, ws_feed=ws)
     assert ws.history_calls == 2 and c[1] == 100_020.0 and len(c[2]) == len(ws.history)
 
 
@@ -176,7 +176,7 @@ def test_zero_fill_waits_out_the_retry_cooldown(monkeypatch):
 
 # -- runner._wait_for_next_pass ------------------------------------------------
 
-def _timed_wait(monkeypatch, event_driven, update_after=None):
+def _timed_wait(monkeypatch, event_driven, update_after=None, native=True):
     monkeypatch.setattr(config, "POLL_INTERVAL_SECONDS", 0.5)
     monkeypatch.setattr(config, "EVENT_MIN_INTERVAL_SECONDS", 0.05)
 
@@ -185,7 +185,7 @@ def _timed_wait(monkeypatch, event_driven, update_after=None):
         if update_after is not None:
             asyncio.get_running_loop().call_later(update_after, _delta, feed)
         started = time.time()
-        await runner._wait_for_next_pass(feed, event_driven, started)
+        await runner._wait_for_next_pass(feed, event_driven, started, native)
         return time.time() - started
     return asyncio.run(go())
 
@@ -196,6 +196,23 @@ def test_wait_for_next_pass_wakes_early_on_an_update_when_event_driven(monkeypat
 
 def test_wait_for_next_pass_respects_the_min_interval(monkeypatch):
     assert _timed_wait(monkeypatch, True, update_after=0.0) >= 0.05
+
+
+def test_passes_that_run_in_python_keep_the_slower_pace(monkeypatch):
+    monkeypatch.setattr(config, "EVENT_MIN_INTERVAL_PYTHON_SECONDS", 0.2)
+    assert _timed_wait(monkeypatch, True, update_after=0.0) < 0.15
+    assert _timed_wait(monkeypatch, True, update_after=0.0, native=False) >= 0.2
+
+
+def test_a_market_without_a_book_is_fetched_no_faster_than_before(monkeypatch):
+    monkeypatch.setattr(config, "EVENT_MIN_INTERVAL_PYTHON_SECONDS", 0.1)
+    feed, state = KalshiWebsocketFeed(), {}
+    assert [runner._may_evaluate("T", feed, state) for _ in range(3)] == [True, False, False]
+    assert runner._may_evaluate("other", feed, state)
+    time.sleep(0.12)
+    assert runner._may_evaluate("T", feed, state)
+    _delta(feed)
+    assert all(runner._may_evaluate("T", feed, state) for _ in range(3))
 
 
 def test_wait_for_next_pass_falls_back_to_the_poll_interval(monkeypatch):

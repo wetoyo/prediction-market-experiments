@@ -21,6 +21,7 @@ import logging
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from functools import lru_cache
 
 import requests
 
@@ -50,6 +51,7 @@ class ActiveMarket:
     exchange_index: int | None = None
 
 
+@lru_cache(maxsize=256)  # hundreds of strikes share each open/close time
 def _parse_time(value: str) -> datetime:
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 

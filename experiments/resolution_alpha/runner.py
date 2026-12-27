@@ -103,6 +103,7 @@ except ModuleNotFoundError:
 import config
 import sampling
 from discovery import ActiveMarket, find_active_markets
+from market_plan import MarketPlan
 from fees import DEFAULT_FEE_RATE, estimate_fee_dollars
 from order_manager import OrderManager
 from orderbook import walk_book
@@ -639,7 +640,7 @@ def _dynamic_entry_window_seconds(underlying: str, market_probability: float) ->
 _spot_vol_cache: dict[str, tuple] = {}
 
 
-def _spot_and_vol(market: ActiveMarket, spot_feed: SpotFeed, ws_feed: KalshiWebsocketFeed):
+def _spot_and_vol(underlying: str, spot_feed: SpotFeed, ws_feed: KalshiWebsocketFeed):
     """Returns (now_epoch, spot, history, sigma_log) from whichever source
     has data for this underlying, preferring ws_feed's direct CF Benchmarks
     index feed (BTC/ETH only, see ws_feed.py) over spot_feed's Coinbase REST
@@ -654,21 +655,21 @@ def _spot_and_vol(market: ActiveMarket, spot_feed: SpotFeed, ws_feed: KalshiWebs
     appending (the head is trimmed only on append), so the newest sample
     identifies its contents.
     """
-    use_ws = ws_feed.connected() and ws_feed.index_id_for(market.underlying)
-    latest = ws_feed.latest_index_value(market.underlying) if use_ws else None
+    use_ws = ws_feed.connected() and ws_feed.index_id_for(underlying)
+    latest = ws_feed.latest_index_value(underlying) if use_ws else None
     source = "ws"
     if latest is None:
-        latest = spot_feed.latest(market.underlying)
+        latest = spot_feed.latest(underlying)
         source = "spot"
         if latest is None:
             return None
     key = (source, latest)
-    cached = _spot_vol_cache.get(market.underlying)
+    cached = _spot_vol_cache.get(underlying)
     if cached is not None and cached[0] == key:
         return cached[1]
-    history = ws_feed.index_history(market.underlying) if source == "ws" else spot_feed.history(market.underlying)
+    history = ws_feed.index_history(underlying) if source == "ws" else spot_feed.history(underlying)
     result = (latest[0], latest[1], history, realized_vol_per_sqrt_second(history))
-    _spot_vol_cache[market.underlying] = (key, result)
+    _spot_vol_cache[underlying] = (key, result)
     return result
 
 
@@ -935,7 +936,7 @@ async def _check_exit_conditions(
         if position["exit_attempted"]:
             continue
 
-        source = _spot_and_vol(market, spot_feed, ws_feed)
+        source = _spot_and_vol(market.underlying, spot_feed, ws_feed)
         if source is None:
             continue
         now_epoch, spot, history, sigma_log = source
@@ -1072,7 +1073,7 @@ async def evaluate_and_maybe_trade(
         stats["skip_untrusted_underlying"] += 1
         return
 
-    source = _spot_and_vol(market, spot_feed, ws_feed)
+    source = _spot_and_vol(market.underlying, spot_feed, ws_feed)
     if source is None:
         logger.debug("no spot price yet for %s (%s), skipping", market.ticker, market.underlying)
         stats["skip_no_spot"] += 1
@@ -1279,7 +1280,12 @@ async def evaluate_and_maybe_trade(
         return
 
     effective_probability = min(estimate.favored_probability, top_of_book.avg_price + config.MAX_TRUSTED_EDGE_PROB)
-    if effective_probability < estimate.favored_probability - 1e-9:
+    divergence_logged = cycle_state.setdefault("divergence_logged", {})
+    if (
+        effective_probability < estimate.favored_probability - 1e-9
+        and time.monotonic() - divergence_logged.get(market.ticker, -1e9) >= 1.0
+    ):
+        divergence_logged[market.ticker] = time.monotonic()
         logger.warning(
             "%s model/market divergence capped: model_prob=%.4f market_price=%.4f (top of book) -> using "
             "eff_prob=%.4f for sizing/edge (MAX_TRUSTED_EDGE_PROB=%.2f) -- treating this as likely model "
@@ -1675,15 +1681,55 @@ async def evaluate_and_maybe_trade(
         existing["contracts"] += filled_size
 
 
-def _any_in_entry_window(active_markets: list[ActiveMarket], now: datetime) -> bool:
-    return any(0 < (m.close_time - now).total_seconds() <= config.ENTRY_WINDOW_SECONDS for m in active_markets)
+def _may_evaluate(ticker: str, ws_feed: KalshiWebsocketFeed, cycle_state: dict) -> bool:
+    """A market with no websocket book costs a REST request per evaluation, so
+    it's held to EVENT_MIN_INTERVAL_PYTHON_SECONDS however fast passes come.
+    """
+    if ws_feed.get_orderbook_age(ticker) is not None:
+        return True
+    next_fetch = cycle_state.setdefault("rest_book_next", {})
+    now = time.monotonic()
+    if now < next_fetch.get(ticker, 0.0):
+        return False
+    next_fetch[ticker] = now + config.EVENT_MIN_INTERVAL_PYTHON_SECONDS
+    return True
 
 
-async def _wait_for_next_pass(ws_feed: KalshiWebsocketFeed, event_driven: bool, pass_started_ts: float) -> None:
+async def _evaluation_pass(
+    plan: MarketPlan,
+    spot_feed: SpotFeed,
+    ws_feed: KalshiWebsocketFeed,
+    order_manager: OrderManager,
+    cycle_state: dict,
+    stats: dict,
+    open_positions: dict,
+) -> None:
+    """Evaluates every market in its entry window: natively where possible (see
+    market_plan.py), with evaluate_and_maybe_trade for the rest. A book that
+    changes while an order is in flight is picked up by the next pass.
+    """
+    markets = plan.markets
+    if plan.native_pass_enabled(logger):
+        markets = plan.native_pass(
+            datetime.now(timezone.utc).timestamp(), lambda u: _spot_and_vol(u, spot_feed, ws_feed),
+            ws_feed, order_manager.dry_run, cycle_state, stats, open_positions,
+        )
+        markets = [m for m in markets if _may_evaluate(m.ticker, ws_feed, cycle_state)]
+    for market in markets:
+        try:
+            await evaluate_and_maybe_trade(market, spot_feed, ws_feed, order_manager, cycle_state, stats, open_positions)
+        except Exception:
+            logger.exception("error evaluating %s", market.ticker)
+
+
+async def _wait_for_next_pass(
+    ws_feed: KalshiWebsocketFeed, event_driven: bool, pass_started_ts: float, native: bool = True
+) -> None:
     """Sleeps until the main loop's next pass. Plain POLL_INTERVAL_SECONDS
     unless `event_driven` (see config.EVENT_DRIVEN_EVAL): then it returns as
     soon as the ws feed applies a book/index update, but no sooner than
-    EVENT_MIN_INTERVAL_SECONDS after this pass started and no later than
+    EVENT_MIN_INTERVAL_SECONDS (EVENT_MIN_INTERVAL_PYTHON_SECONDS unless
+    `native`) after this pass started and no later than
     POLL_INTERVAL_SECONDS after it -- so a quiet feed still gets the old
     timer cadence, and a burst of deltas costs one pass, not one per delta.
     """
@@ -1691,10 +1737,18 @@ async def _wait_for_next_pass(ws_feed: KalshiWebsocketFeed, event_driven: bool, 
         await asyncio.sleep(config.POLL_INTERVAL_SECONDS)
         return
     elapsed = time.time() - pass_started_ts
-    if elapsed < config.EVENT_MIN_INTERVAL_SECONDS:
-        await asyncio.sleep(config.EVENT_MIN_INTERVAL_SECONDS - elapsed)
+    gap = config.EVENT_MIN_INTERVAL_SECONDS if native else config.EVENT_MIN_INTERVAL_PYTHON_SECONDS
+    if elapsed < gap:
+        await asyncio.sleep(gap - elapsed)
         elapsed = time.time() - pass_started_ts
     await ws_feed.wait_for_update(max(0.0, config.POLL_INTERVAL_SECONDS - elapsed))
+
+
+async def _prepare_order(order_manager: OrderManager) -> None:
+    try:
+        await asyncio.to_thread(order_manager.prepare_order)
+    except Exception:
+        logger.exception("could not sign an order ahead of time")
 
 
 async def run_forever() -> None:
@@ -1730,7 +1784,11 @@ async def run_forever() -> None:
     last_spot_poll = 0.0
     last_bankroll_refresh = 0.0
     sim_sync_task: asyncio.Task | None = None
+    last_order_prepared = 0.0
+    prepare_task: asyncio.Task | None = None
     active_markets: list[ActiveMarket] = []
+    plan = MarketPlan(active_markets)
+    desired_tickers: set[str] | None = None
     cycle_state: dict = {}
     last_cycle_key = None
     stats = _new_stats()
@@ -1781,6 +1839,7 @@ async def run_forever() -> None:
                     # _group_kelly_cap_contracts). Sorted once here rather than
                     # on every evaluation pass.
                     active_markets = sorted(await discovery_task, key=lambda m: -m.interval_minutes)
+                    plan = MarketPlan(active_markets)
                     logger.info("discovered %d active markets", len(active_markets))
                 except Exception:
                     logger.exception("discovery failed, keeping previous market list")
@@ -1858,12 +1917,10 @@ async def run_forever() -> None:
             # approaching close, not every open market -- see
             # config.ORDERBOOK_SUBSCRIBE_LOOKAHEAD_SECONDS's docstring for why
             # subscribing to all ~1,600+ open markets at once stalled the loop.
-            near_close_tickers = {
-                m.ticker for m in active_markets
-                if 0 < (m.close_time - now).total_seconds() <= config.ORDERBOOK_SUBSCRIBE_LOOKAHEAD_SECONDS
-                and (config.TRADE_UNSAFE_MARKETS or m.underlying in config.TRUSTED_SETTLEMENT_UNDERLYINGS)
-            }
-            ws_feed.set_desired_tickers(near_close_tickers)
+            near_close_tickers = plan.near_close_tickers(now.timestamp())
+            if near_close_tickers is not desired_tickers:
+                ws_feed.set_desired_tickers(near_close_tickers)
+                desired_tickers = near_close_tickers
 
             # Coinbase polls keep the POLL_INTERVAL_SECONDS cadence even when
             # config.EVENT_DRIVEN_EVAL wakes the loop more often, and run
@@ -1872,7 +1929,7 @@ async def run_forever() -> None:
             if now_ts - last_spot_poll >= config.POLL_INTERVAL_SECONDS:
                 last_spot_poll = now_ts
                 to_poll = [
-                    u for u in {m.underlying for m in active_markets}
+                    u for u in plan.underlyings
                     # BTC/ETH are fed directly by cfbenchmarks_value, no REST poll needed
                     if not (ws_feed.connected() and ws_feed.index_id_for(u))
                 ]
@@ -1886,12 +1943,10 @@ async def run_forever() -> None:
             # cold with only LIGHTWEIGHT_TRADING_WINDOW_SECONDS to build it up.
             # Evaluation/exit-checking themselves are phase-2-only.
             if lightweight_trading_phase:
-                # active_markets is already longest-interval-first (see discovery above).
-                for market in active_markets:
-                    try:
-                        await evaluate_and_maybe_trade(market, spot_feed, ws_feed, order_manager, cycle_state, stats, open_positions)
-                    except Exception:
-                        logger.exception("error evaluating %s", market.ticker)
+                try:
+                    await _evaluation_pass(plan, spot_feed, ws_feed, order_manager, cycle_state, stats, open_positions)
+                except Exception:
+                    logger.exception("evaluation pass failed")
 
                 if open_positions:
                     try:
@@ -1908,9 +1963,14 @@ async def run_forever() -> None:
                 config.EVENT_DRIVEN_EVAL
                 and lightweight_trading_phase
                 and ws_feed.connected()
-                and (open_positions or _any_in_entry_window(active_markets, datetime.now(timezone.utc)))
+                and (open_positions or plan.any_in_entry_window(time.time()))
             )
-            await _wait_for_next_pass(ws_feed, event_driven, now_ts)
+            # After the pass, so it never delays one. Without a fresh one an
+            # order signs itself.
+            if event_driven and now_ts - last_order_prepared >= 1.0 and (prepare_task is None or prepare_task.done()):
+                prepare_task = asyncio.create_task(_prepare_order(order_manager))
+                last_order_prepared = now_ts
+            await _wait_for_next_pass(ws_feed, event_driven, now_ts, plan.native_pass_enabled(logger))
     finally:
         ws_task.cancel()
         if _sample_writer is not None:

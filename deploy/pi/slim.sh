@@ -14,12 +14,13 @@ KEEP=(
   # .gitignore files keep .env, logs and ledgers out of git
   $RA/.gitignore $RA/live/.gitignore /experiments/shared/.gitignore
   # runner.py and everything it imports, plus the two ops CLIs
-  $RA/{runner,config,discovery,fees,kalshi_gateway,order_manager,orderbook,probability,sampling,spot_feed,ws_feed}.py
+  $RA/{runner,config,discovery,fees,kalshi_gateway,order_manager,market_plan,orderbook,probability,sampling,spot_feed,ws_feed}.py
   $RA/{account_reconciler,skim_ctl}.py
   $RA/requirements.txt
   $RA/live/{arm_killswitch.sh,pnl_killswitch.sh,profit_skim_rules.json}
   "$RA/live/systemd/*.service"
   /experiments/shared/{allocation_guard,profit_skim,sim_bankroll}.py
+  "/experiments/shared/live_engine/*.py"
 )
 SCRAPER_KEEP=(/.gitignore /Clients/Kalshi/{__init__,fetch_historical,live_datastream,live_execution}.py)
 
